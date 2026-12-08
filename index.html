@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Work Hours & Salary</title>
+<meta name="claude:search" content="A mobile-friendly work hours and salary calculator. Type the day number with clock in and out times or hours worked, see the monthly hours total, and get salary as monthly hours times salary rate divided by 26. The next month opens automatically. Works on iPhone, Android and desktop like a simple timesheet app.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f4f6f8;--card:#fff;--text:#1c2430;--muted:#6b7585;--line:#e2e6ec;--accent:#0f766e;--on:#fff;--danger:#b42318;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12161c;--card:#1b212a;--text:#e8ecf1;--muted:#9aa5b4;--line:#2a323d;--accent:#2dd4bf;--on:#06201c;--danger:#f97066}}
+:root[data-theme="dark"]{--bg:#12161c;--card:#1b212a;--text:#e8ecf1;--muted:#9aa5b4;--line:#2a323d;--accent:#2dd4bf;--on:#06201c;--danger:#f97066}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:560px;margin:0 auto;padding:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+h2{font-size:13px;margin:0 0 10px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.nav{display:flex;align-items:center;gap:8px}
+.nav h1{flex:1;text-align:center;font-size:20px;margin:0}
+button{font:inherit;font-weight:600;border:0;border-radius:10px;padding:12px 16px;background:var(--accent);color:var(--on);cursor:pointer}
+button.sec{background:transparent;color:var(--text);border:1px solid var(--line)}
+button.del{background:transparent;color:var(--danger);padding:6px 10px}
+.row{display:flex;gap:10px;align-items:flex-end}
+.row>div{flex:1}
+label{display:block;font-size:13px;color:var(--muted);margin-bottom:4px}
+input{width:100%;font:inherit;font-size:18px;padding:11px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text)}
+input[readonly]{font-weight:700;text-align:center}
+.big{font-size:20px}
+table{width:100%;border-collapse:collapse}
+th,td{padding:9px 6px;text-align:left;border-bottom:1px solid var(--line)}
+th{font-size:13px;color:var(--muted);font-weight:600}
+td.day{cursor:pointer;font-weight:600}
+.note{font-size:13px;color:var(--muted);margin:8px 0 0}
+.field{margin-bottom:10px}
+</style>
+</head>
+<body>
+<main>
+<div class="card nav">
+<button class="sec" id="prev" aria-label="Previous month">◀</button>
+<h1 id="mlabel"></h1>
+<button class="sec" id="next" aria-label="Next month">▶</button>
+</div>
+
+<div class="card">
+<h2>Add a work day</h2>
+<div class="row field">
+<div style="flex:0 0 80px"><label for="day">Day</label><input id="day" type="number" inputmode="numeric" min="1" max="31"></div>
+<div><label for="tin">Clock in</label><input id="tin" type="time"></div>
+<div><label for="tout">Clock out</label><input id="tout" type="time"></div>
+</div>
+<div class="row">
+<div><label for="hrs">Hours (auto from in/out, or type 8, 8.5, 8:30)</label><input id="hrs" type="text" inputmode="decimal" autocomplete="off"></div>
+<button id="add">Add</button>
+</div>
+<p class="note" id="msg"></p>
+</div>
+
+<div class="card">
+<h2>Days</h2>
+<table><thead><tr><th>Day</th><th>In – Out</th><th>Hours</th><th></th></tr></thead><tbody id="rows"></tbody></table>
+<p class="note">Tap a day to edit it.</p>
+</div>
+
+<div class="card">
+<h2>Monthly result</h2>
+<div class="field"><label for="total">Monthly hours</label><input id="total" class="big" readonly></div>
+<div class="row field">
+<div><label for="rate">Salary rate (÷ 26)</label><input id="rate" type="number" inputmode="decimal" min="0" step="any"></div>
+<div style="flex:0 0 90px"><label for="cur">Currency</label><input id="cur" type="text"></div>
+</div>
+<div class="field"><label for="sal">Salary</label><input id="sal" class="big" readonly></div>
+<p class="note" id="formula"></p>
+</div>
+
+<button style="width:100%" id="finish">Finish month → open next month</button>
+</main>
+
+<script>
+(function(){
+var KEY='workhours-app-v2';
+var S={rate:'',cur:'EGP',months:{}};
+function load(){try{var r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+var $=function(i){return document.getElementById(i)};
+var MN=['January','February','March','April','May','June','July','August','September','October','November','December'];
+function ym(d){return d.getFullYear()*12+d.getMonth()}
+var today=new Date(), cur=ym(today), realMonth=cur;
+function key(){var y=Math.floor(cur/12),m=cur%12+1;return y+'-'+String(m).padStart(2,'0')}
+function dim(){return new Date(Math.floor(cur/12),cur%12+1,0).getDate()}
+function md(){return S.months[key()]||(S.months[key()]={})}
+function parse(t){
+ t=String(t).trim().replace(',','.'); if(!t)return NaN;
+ var v; if(t.indexOf(':')>-1){var p=t.split(':');v=+p[0]+(+p[1]||0)/60}else v=+t;
+ return (isNaN(v)||v<0||v>24)?NaN:v}
+function hm(h){var m=Math.round(h*60);return Math.floor(m/60)+':'+String(m%60).padStart(2,'0')}
+function H(v){return typeof v==='object'?v.h:v}
+function num(n){return n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}
+function render(next){
+ $('mlabel').textContent=MN[cur%12]+' '+Math.floor(cur/12);
+ $('day').max=dim();
+ if(next!=null)$('day').value=next;
+ else $('day').value=(cur===realMonth)?new Date().getDate():1;
+ var d=md(),keys=Object.keys(d).sort(function(a,b){return a-b}),tot=0,tb=$('rows');
+ tb.innerHTML='';
+ keys.forEach(function(k){var v=H(d[k]);tot+=v;var io=(typeof d[k]==='object'&&d[k].i)?d[k].i+' – '+d[k].o:'';
+  var tr=document.createElement('tr');
+  tr.innerHTML='<td class="day" data-d="'+k+'">'+k+'</td><td>'+io+'</td><td>'+(+v.toFixed(2))+' ('+hm(v)+')</td><td style="text-align:right"><button class="del" data-x="'+k+'">Delete</button></td>';
+  tb.appendChild(tr)});
+ var r=parseFloat(String(S.rate).replace(',','.'))||0;
+ $('total').value=num(tot)+'  ('+hm(tot)+' h)';
+ $('sal').value=num(tot*(r/26))+' '+(S.cur||'');
+ $('formula').textContent='Salary = '+tot.toFixed(2)+' h × ('+r+' ÷ 26)';
+}
+function checkNewMonth(){
+ var n=ym(new Date());
+ if(n!==realMonth){var was=(cur===realMonth);realMonth=n;if(was){cur=n;render()}}
+}
+load();
+$('rate').value=S.rate;$('cur').value=S.cur;
+$('prev').onclick=function(){cur--;render()};
+$('next').onclick=function(){cur++;render()};
+$('add').onclick=function(){
+ var day=parseInt($('day').value,10),h=parse($('hrs').value),m=$('msg'),ti=$('tin').value,to=$('tout').value;
+ if(!(day>=1&&day<=dim())){m.textContent='Type a day between 1 and '+dim()+'.';return}
+ if(isNaN(h)){m.textContent='Type hours like 8, 8.5 or 8:30 (0 to 24).';return}
+ m.textContent='';md()[day]=(ti&&to)?{h:h,i:ti,o:to}:h;save();$('hrs').value='';$('tin').value='';$('tout').value='';render(Math.min(day+1,dim()));
+};
+function autoH(){var a=$('tin').value,b=$('tout').value;if(a&&b){var x=a.split(':'),y=b.split(':'),m=(+y[0]*60+ +y[1])-(+x[0]*60+ +x[1]);if(m<0)m+=1440;$('hrs').value=Math.floor(m/60)+':'+String(m%60).padStart(2,'0')}}
+$('tin').addEventListener('input',autoH);$('tout').addEventListener('input',autoH);
+$('hrs').addEventListener('keydown',function(e){if(e.key==='Enter')$('add').click()});
+$('rows').addEventListener('click',function(e){
+ var x=e.target.getAttribute('data-x'),d=e.target.getAttribute('data-d');
+ if(x){delete md()[x];save();render()}
+ else if(d){var v=md()[d];$('day').value=d;$('hrs').value=H(v);if(typeof v==='object'){$('tin').value=v.i||'';$('tout').value=v.o||''}$('hrs').focus()}
+});
+$('rate').addEventListener('input',function(){S.rate=$('rate').value;save();render($('day').value)});
+$('cur').addEventListener('input',function(){S.cur=$('cur').value;save();render($('day').value)});
+$('finish').onclick=function(){cur++;render()};
+document.addEventListener('visibilitychange',checkNewMonth);
+setInterval(checkNewMonth,60000);
+render();
+})();
+</script>
+</body>
+</html>

@@ -1,18 +1,14 @@
-# Work Hours & Salary
+# Work Hours & Salary (Firebase)
 
-Track daily work hours and calculate monthly salary.
+Salary = monthly hours x (salary rate / 26)
 
-**Salary = monthly hours × (salary rate ÷ 26)**
+Login with email and password. Each user's hours are saved in the cloud (Firebase), so the same account works on every device.
 
-## Web app (works on iPhone, Android and desktop)
-Open `index.html` in a browser, or host it with GitHub Pages. Data is saved in the browser (localStorage).
-
-- Type the day, clock in / clock out (or just the hours)
-- Monthly hours box and salary are calculated automatically
-- "Finish month" opens the next month; a new calendar month opens by itself
-
-## Python desktop version
-```
-python work_hours_app.py
-```
-Uses tkinter. Data is saved in `work_hours_data.json`.
+## Setup
+1. Create a project at https://console.firebase.google.com
+2. Build -> Authentication -> Get started -> Sign-in method -> enable Email/Password
+3. Build -> Firestore Database -> Create database (production mode), then open the Rules tab,
+   paste the contents of `firestore.rules`, and click Publish
+4. Project settings -> Your apps -> Web (</>) -> register an app -> copy the config into `firebase-config.js`
+5. Authentication -> Settings -> Authorized domains -> Add `YOUR-USERNAME.github.io`
+6. Upload all files to GitHub and enable Pages (Settings -> Pages)

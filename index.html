@@ -1,0 +1,3190 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WorkTrack — Work Smarter • Earn Better</title>
+
+  <!-- Google Font: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    /* =====================================================================
+       1. DUAL THEME DESIGN SYSTEM (Dark & Light Custom Properties)
+       ===================================================================== */
+    :root {
+      --font: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+      --radius-xl: 22px;
+      --radius-lg: 18px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --radius-pill: 999px;
+      --sidebar-w: 228px;
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    [data-theme="dark"] {
+      --bg-app: #060d1f;
+      --bg-sidebar: #0a152c;
+      --bg-card: rgba(14, 27, 54, 0.78);
+      --bg-card-solid: #0e1b36;
+      --bg-input: rgba(8, 17, 36, 0.88);
+      --bg-hover: rgba(56, 189, 248, 0.08);
+      --bg-table-head: rgba(8, 17, 36, 0.45);
+      --border-sidebar: rgba(56, 189, 248, 0.12);
+      --border-card: rgba(56, 189, 248, 0.17);
+      --border-input: rgba(148, 163, 184, 0.22);
+      --border-row: rgba(56, 189, 248, 0.09);
+      --shadow-card: 0 18px 42px -18px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      --shadow-btn: 0 10px 26px -6px rgba(0, 232, 178, 0.45);
+
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+
+      --accent-1: #00f5a0;
+      --accent-2: #00d9c0;
+      --accent-3: #00b8d9;
+      --accent-grad: linear-gradient(135deg, #00f5a0 0%, #00d9c0 48%, #00b8d9 100%);
+      --accent-btn-text: #051324;
+      --accent-soft: rgba(0, 240, 181, 0.13);
+      --accent-text: #00f0b5;
+      --delta-color: #22c55e;
+      --ring-track: rgba(148, 163, 184, 0.16);
+
+      --nav-active-bg: linear-gradient(90deg, rgba(0, 240, 181, 0.18) 0%, rgba(0, 240, 181, 0.02) 100%);
+      --nav-active-bar: #00f0b5;
+      --logout-bg: rgba(239, 68, 68, 0.12);
+      --logout-border: rgba(239, 68, 68, 0.28);
+      --logout-text: #fb7185;
+
+      --edit-bg: rgba(59, 130, 246, 0.18);
+      --edit-text: #60a5fa;
+      --del-bg: rgba(239, 68, 68, 0.18);
+      --del-text: #fb7185;
+
+      --color-scheme: dark;
+    }
+
+    [data-theme="light"] {
+      --bg-app: #edf4ff;
+      --bg-sidebar: #f7faff;
+      --bg-card: rgba(255, 255, 255, 0.90);
+      --bg-card-solid: #ffffff;
+      --bg-input: #f8fbff;
+      --bg-hover: rgba(37, 99, 235, 0.06);
+      --bg-table-head: rgba(237, 244, 255, 0.72);
+      --border-sidebar: rgba(37, 99, 235, 0.09);
+      --border-card: rgba(203, 219, 245, 0.85);
+      --border-input: #d5e1f2;
+      --border-row: rgba(203, 219, 245, 0.65);
+      --shadow-card: 0 12px 32px rgba(37, 99, 235, 0.075), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      --shadow-btn: 0 10px 24px -6px rgba(0, 102, 255, 0.38);
+
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+
+      --accent-1: #00a8ff;
+      --accent-2: #0084ff;
+      --accent-3: #0066ff;
+      --accent-grad: linear-gradient(135deg, #00a8ff 0%, #0066ff 100%);
+      --accent-btn-text: #ffffff;
+      --accent-soft: rgba(37, 99, 235, 0.11);
+      --accent-text: #1d63ff;
+      --delta-color: #16a34a;
+      --ring-track: rgba(37, 99, 235, 0.12);
+
+      --nav-active-bg: rgba(37, 99, 235, 0.11);
+      --nav-active-bar: #1d63ff;
+      --logout-bg: rgba(239, 68, 68, 0.10);
+      --logout-border: rgba(239, 68, 68, 0.20);
+      --logout-text: #ef4444;
+
+      --edit-bg: rgba(37, 99, 235, 0.12);
+      --edit-text: #2563eb;
+      --del-bg: rgba(239, 68, 68, 0.12);
+      --del-text: #ef4444;
+
+      --color-scheme: light;
+    }
+
+    /* =====================================================================
+       2. GLOBAL RESET & SMOOTH TRANSITIONS
+       ===================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      width: 100%;
+      overflow-x: hidden;
+      font-family: var(--font);
+      background-color: var(--bg-app);
+      color: var(--text-primary);
+      color-scheme: var(--color-scheme);
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    button, input, select {
+      font-family: inherit;
+      color: inherit;
+      min-width: 0;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Ambient glowing spotlights */
+    .ambient-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    [data-theme="dark"] .ambient-layer::before {
+      content: "";
+      position: absolute;
+      width: 680px;
+      height: 680px;
+      top: -220px;
+      right: -120px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0, 184, 217, 0.18) 0%, rgba(0, 184, 217, 0) 70%);
+      filter: blur(20px);
+    }
+
+    [data-theme="dark"] .ambient-layer::after {
+      content: "";
+      position: absolute;
+      width: 620px;
+      height: 620px;
+      bottom: -240px;
+      left: -140px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(37, 99, 235, 0.20) 0%, rgba(37, 99, 235, 0) 70%);
+      filter: blur(24px);
+    }
+
+    [data-theme="light"] .ambient-layer::before {
+      content: "";
+      position: absolute;
+      width: 720px;
+      height: 720px;
+      top: -280px;
+      right: -140px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.22) 0%, rgba(56, 189, 248, 0) 70%);
+    }
+
+    [data-theme="light"] .ambient-layer::after {
+      content: "";
+      position: absolute;
+      width: 640px;
+      height: 640px;
+      bottom: -260px;
+      left: -100px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(37, 99, 235, 0.11) 0%, rgba(37, 99, 235, 0) 70%);
+    }
+
+    /* Confetti canvas */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 300;
+    }
+
+    /* Glass Card */
+    .glass {
+      background: var(--bg-card);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-card);
+      transition: background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease, transform 0.25s var(--ease-out);
+      min-width: 0;
+    }
+
+    /* Theme Toggle Pill Switch */
+    .theme-switch {
+      position: relative;
+      width: 64px;
+      height: 34px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      padding: 3px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+      flex-shrink: 0;
+    }
+
+    [data-theme="light"] .theme-switch {
+      background: #e2eeff;
+      border-color: rgba(37, 99, 235, 0.18);
+      box-shadow: inset 0 1px 3px rgba(37, 99, 235, 0.12);
+    }
+
+    .theme-thumb {
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #00f5a0, #00b8d9);
+      box-shadow: 0 2px 10px rgba(0, 232, 178, 0.55);
+      display: grid;
+      place-items: center;
+      transition: transform 0.35s var(--ease-spring), background 0.35s ease, box-shadow 0.35s ease;
+      z-index: 2;
+    }
+
+    [data-theme="light"] .theme-thumb {
+      transform: translateX(30px);
+      background: linear-gradient(135deg, #fbbf24, #f59e0b);
+      box-shadow: 0 2px 10px rgba(245, 158, 11, 0.5);
+    }
+
+    .theme-bg-icon {
+      width: 26px;
+      height: 26px;
+      display: grid;
+      place-items: center;
+      z-index: 1;
+      opacity: 0.45;
+    }
+
+    /* Primary Gradient Button */
+    .btn-primary {
+      position: relative;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 20px;
+      border-radius: var(--radius-md);
+      background: var(--accent-grad);
+      color: var(--accent-btn-text);
+      font-size: 14.5px;
+      font-weight: 700;
+      box-shadow: var(--shadow-btn);
+      transition: transform 0.18s var(--ease-spring), box-shadow 0.25s ease, filter 0.2s ease;
+      user-select: none;
+    }
+
+    .btn-primary::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.38), transparent);
+      transform: skewX(-20deg);
+      pointer-events: none;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.04);
+    }
+
+    .btn-primary:hover::after {
+      left: 140%;
+      transition: left 0.65s var(--ease-out);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.97);
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 15px;
+      border-radius: var(--radius-md);
+      background: var(--bg-input);
+      border: 1px solid var(--border-input);
+      color: var(--text-primary);
+      font-size: 13px;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    .btn-ghost:hover {
+      background: var(--bg-hover);
+      border-color: var(--accent-text);
+    }
+
+    /* Form Controls */
+    .field-input {
+      width: 100%;
+      height: 44px;
+      padding: 0 13px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-input);
+      border-radius: 12px;
+      color: var(--text-primary);
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.3s ease;
+    }
+
+    .field-input:focus {
+      border-color: var(--accent-2);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .field-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    input[type="time"] {
+      color-scheme: var(--color-scheme);
+    }
+
+    /* Brand Lockup */
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .brand-title {
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.1;
+      color: var(--text-primary);
+    }
+
+    .brand-sub {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    /* Minimal Floating Preview Switcher (Bottom Center) */
+    .preview-pill {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 120;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border-card);
+      box-shadow: 0 14px 34px -10px rgba(0, 0, 0, 0.45);
+    }
+
+    .preview-btn {
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      transition: all 0.25s var(--ease-out);
+      white-space: nowrap;
+    }
+
+    .preview-btn.active {
+      background: var(--accent-grad);
+      color: var(--accent-btn-text);
+      box-shadow: 0 4px 12px -3px rgba(0, 184, 217, 0.45);
+    }
+
+    /* Screen Switching */
+    .screen {
+      display: none;
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+    }
+
+    .screen.active {
+      display: block;
+      animation: fadeScreen 0.4s var(--ease-out);
+    }
+
+    @keyframes fadeScreen {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Keyframes */
+    @keyframes waveHand {
+      0%, 100% { transform: rotate(0deg); }
+      15% { transform: rotate(16deg); }
+      30% { transform: rotate(-10deg); }
+      45% { transform: rotate(14deg); }
+      60% { transform: rotate(-4deg); }
+      75% { transform: rotate(0deg); }
+    }
+
+    .wave-emoji {
+      display: inline-block;
+      transform-origin: 70% 70%;
+      animation: waveHand 2.6s ease-in-out infinite;
+    }
+
+    @keyframes steamRise {
+      0% { transform: translateY(0) scaleX(1); opacity: 0; }
+      35% { opacity: 0.7; }
+      100% { transform: translateY(-20px) scaleX(1.3); opacity: 0; }
+    }
+
+    .steam-1 { animation: steamRise 2.4s ease-in-out infinite; }
+    .steam-2 { animation: steamRise 2.4s ease-in-out 0.7s infinite; }
+    .steam-3 { animation: steamRise 2.4s ease-in-out 1.4s infinite; }
+
+    @keyframes floatBob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .float-bob {
+      animation: floatBob 3.6s ease-in-out infinite;
+    }
+
+    @keyframes shakeX {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-6px); }
+      40% { transform: translateX(6px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+
+    .shake {
+      animation: shakeX 0.35s ease;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .spinner {
+      width: 16px;
+      height: 16px;
+      border: 2.2px solid rgba(5, 19, 36, 0.25);
+      border-top-color: currentColor;
+      border-radius: 50%;
+      animation: spin 0.65s linear infinite;
+    }
+
+    /* Staggered card entrance */
+    .stagger {
+      opacity: 0;
+      transform: translateY(14px);
+      animation: riseIn 0.55s var(--ease-out) forwards;
+    }
+    .d1 { animation-delay: 0.04s; }
+    .d2 { animation-delay: 0.09s; }
+    .d3 { animation-delay: 0.14s; }
+    .d4 { animation-delay: 0.19s; }
+    .d5 { animation-delay: 0.24s; }
+    .d6 { animation-delay: 0.29s; }
+
+    @keyframes riseIn {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Theme-specific SVG Scene toggles */
+    [data-theme="dark"] .light-only { display: none !important; }
+    [data-theme="light"] .dark-only { display: none !important; }
+
+    /* =====================================================================
+       3. SCREEN 1: LOGIN / AUTH PAGE
+       ===================================================================== */
+    .login-shell {
+      min-height: 100vh;
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 24px 28px 80px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .login-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+    }
+
+    .login-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 440px) minmax(0, 1fr);
+      gap: 48px;
+      align-items: center;
+    }
+
+    .login-card {
+      padding: 36px 32px 30px;
+      border-radius: 26px;
+    }
+
+    .login-heading {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .login-subtitle {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-top: 6px;
+      margin-bottom: 26px;
+    }
+
+    .input-icon-wrap {
+      position: relative;
+      margin-bottom: 16px;
+    }
+
+    .input-leading-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+      display: grid;
+      place-items: center;
+    }
+
+    .input-icon-wrap .field-input {
+      padding-left: 42px;
+      padding-right: 42px;
+      height: 48px;
+    }
+
+    .input-trailing-btn {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      color: var(--text-muted);
+      transition: color 0.2s ease, background 0.2s ease;
+    }
+
+    .input-trailing-btn:hover {
+      color: var(--text-primary);
+      background: var(--bg-hover);
+    }
+
+    .login-or {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 18px 0 16px;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .login-or::before, .login-or::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border-card);
+    }
+
+    .login-links {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .icon-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--accent-text);
+      transition: opacity 0.2s ease;
+    }
+
+    .icon-link:hover {
+      opacity: 0.8;
+      text-decoration: underline;
+    }
+
+    .login-quote {
+      margin-top: 20px;
+      text-align: center;
+      font-size: 13px;
+      font-style: italic;
+      color: var(--text-secondary);
+    }
+
+    .auth-mode {
+      display: none;
+      animation: fadeScreen 0.28s var(--ease-out);
+    }
+    .auth-mode.active {
+      display: block;
+    }
+
+    .strength-track {
+      height: 4px;
+      border-radius: 99px;
+      background: var(--ring-track);
+      margin-top: -8px;
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+
+    .strength-fill {
+      height: 100%;
+      width: 0%;
+      transition: width 0.3s ease, background 0.3s ease;
+    }
+
+    .desk-scene-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+    }
+
+    .desk-scene-svg {
+      width: 100%;
+      max-width: 560px;
+      height: auto;
+      filter: drop-shadow(0 24px 48px rgba(0, 0, 0, 0.25));
+    }
+
+    @media (max-width: 960px) {
+      .login-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+      .desk-scene-wrap {
+        order: -1;
+      }
+      .desk-scene-svg {
+        max-width: 340px;
+      }
+      .login-card {
+        max-width: 440px;
+        margin: 0 auto;
+        width: 100%;
+      }
+    }
+
+    /* =====================================================================
+       4. SCREEN 2: DASHBOARD APP SHELL
+       ===================================================================== */
+    .app-layout {
+      display: flex;
+      min-height: 100vh;
+      width: 100%;
+    }
+
+    /* Left Sidebar */
+    .sidebar {
+      width: var(--sidebar-w);
+      flex-shrink: 0;
+      background: var(--bg-sidebar);
+      border-right: 1px solid var(--border-sidebar);
+      padding: 22px 14px;
+      display: flex;
+      flex-direction: column;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      z-index: 60;
+      transition: width 0.3s var(--ease-out), transform 0.3s var(--ease-out), background 0.35s ease;
+    }
+
+    .sidebar.collapsed {
+      width: 78px;
+    }
+
+    .sidebar.collapsed .brand-text,
+    .sidebar.collapsed .nav-label,
+    .sidebar.collapsed .logout-label {
+      display: none;
+    }
+
+    .sidebar.collapsed .sidebar-brand {
+      justify-content: center;
+      padding: 0;
+    }
+
+    .sidebar.collapsed .nav-item {
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .sidebar.collapsed .sidebar-logout {
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .sidebar-brand {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 8px 22px;
+      text-align: center;
+    }
+
+    .sidebar-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .nav-item {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 13px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      transition: all 0.22s ease;
+      text-align: left;
+      width: 100%;
+    }
+
+    .nav-item:hover {
+      background: var(--bg-hover);
+      color: var(--text-primary);
+    }
+
+    .nav-item.active {
+      background: var(--nav-active-bg);
+      color: var(--accent-text);
+      font-weight: 700;
+    }
+
+    .nav-item.active::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 10px;
+      bottom: 10px;
+      width: 3.5px;
+      border-radius: 0 6px 6px 0;
+      background: var(--nav-active-bar);
+      box-shadow: 0 0 12px var(--nav-active-bar);
+    }
+
+    .sidebar-logout {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 14px;
+      border-radius: 13px;
+      background: var(--logout-bg);
+      border: 1px solid var(--logout-border);
+      color: var(--logout-text);
+      font-size: 13.5px;
+      font-weight: 700;
+      transition: all 0.2s ease;
+      margin-top: 12px;
+    }
+
+    .sidebar-logout:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .sidebar-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 10, 20, 0.55);
+      backdrop-filter: blur(4px);
+      z-index: 55;
+    }
+
+    .sidebar-backdrop.open {
+      display: block;
+    }
+
+    /* Main Content Area */
+    .main-area {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      padding: 16px 26px 86px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .hamburger-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      border: 1px solid var(--border-card);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      display: grid;
+      place-items: center;
+      transition: all 0.2s ease;
+    }
+
+    .hamburger-btn:hover {
+      background: var(--bg-hover);
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .profile-chip-wrap {
+      position: relative;
+    }
+
+    .profile-chip {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 5px 12px 5px 6px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      font-size: 13.5px;
+      font-weight: 700;
+      transition: all 0.2s ease;
+    }
+
+    .profile-chip:hover {
+      border-color: var(--accent-2);
+    }
+
+    .profile-dropdown {
+      position: absolute;
+      right: 0;
+      top: calc(100% + 8px);
+      width: 196px;
+      padding: 6px;
+      border-radius: 15px;
+      background: var(--bg-card-solid);
+      border: 1px solid var(--border-card);
+      box-shadow: 0 20px 45px -12px rgba(0, 0, 0, 0.5);
+      display: none;
+      z-index: 80;
+    }
+
+    .profile-dropdown.open {
+      display: block;
+      animation: fadeScreen 0.18s var(--ease-out);
+    }
+
+    .dropdown-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 11px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      text-align: left;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+
+    .dropdown-item:hover {
+      background: var(--bg-hover);
+      color: var(--text-primary);
+    }
+
+    .dropdown-item.danger {
+      color: var(--logout-text);
+    }
+
+    /* Sub-pages inside Main Area */
+    .subpage {
+      display: none;
+    }
+
+    .subpage.active {
+      display: block;
+    }
+
+    /* Dashboard Heading Row */
+    .page-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .page-title {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
+
+    .page-sub {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      margin-top: 3px;
+    }
+
+    .month-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      box-shadow: var(--shadow-card);
+    }
+
+    .month-arrow {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: var(--text-primary);
+      transition: background 0.18s ease;
+    }
+
+    .month-arrow:hover {
+      background: var(--bg-hover);
+    }
+
+    .month-pill-text {
+      font-size: 13.5px;
+      font-weight: 700;
+      min-width: 124px;
+      text-align: center;
+    }
+
+    /* TOP ROW: 3 KPIs + Hero Growth Illustration */
+    .top-section-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(220px, 1.15fr);
+      gap: 16px;
+      margin-bottom: 16px;
+      align-items: stretch;
+    }
+
+    .kpi-card {
+      padding: 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .kpi-card.clickable {
+      cursor: pointer;
+    }
+
+    .kpi-card.clickable:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-2);
+    }
+
+    .kpi-icon-badge {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .kpi-num {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+    }
+
+    .kpi-lbl {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .kpi-delta {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--delta-color);
+      margin-top: 4px;
+    }
+
+    .kpi-delta.muted {
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .hero-art-panel {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      overflow: hidden;
+      padding: 4px 8px 0;
+      position: relative;
+      min-height: 124px;
+    }
+
+    /* MIDDLE ROW: Monthly Result + Add a Work Day */
+    .mid-section-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .panel-card {
+      padding: 20px 22px;
+    }
+
+    .panel-card.pulse-edit {
+      box-shadow: 0 0 0 2px var(--accent-2), var(--shadow-card);
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .panel-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .panel-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .finish-link-btn {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent-text);
+      background: var(--accent-soft);
+      padding: 6px 11px;
+      border-radius: 999px;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .finish-link-btn:hover {
+      transform: translateX(2px);
+      filter: brightness(1.08);
+    }
+
+    .monthly-result-body {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .result-hours-big {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+    }
+
+    .result-hours-hhmm {
+      font-size: 14px;
+      color: var(--text-secondary);
+      font-weight: 600;
+      margin-top: 3px;
+    }
+
+    .result-salary-row {
+      margin-top: 14px;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .result-salary-row strong {
+      color: var(--text-primary);
+      font-weight: 800;
+    }
+
+    .result-rate-row {
+      margin-top: 5px;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .inline-edit-btn {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      background: var(--edit-bg);
+      color: var(--edit-text);
+      display: inline-grid;
+      place-items: center;
+    }
+
+    .result-formula {
+      margin-top: 6px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* Circular SVG Ring */
+    .ring-wrap {
+      position: relative;
+      width: 122px;
+      height: 122px;
+      flex-shrink: 0;
+    }
+
+    .ring-label {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ring-pct {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    .ring-sub {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* Add a Work Day Form (Clean zero-overlap grid) */
+    .add-row-3 {
+      display: grid;
+      grid-template-columns: 0.85fr 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .add-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .form-hint {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 5px;
+      min-height: 16px;
+    }
+
+    .form-hint.error {
+      color: var(--logout-text);
+      font-weight: 600;
+    }
+
+    .editing-pill {
+      display: none;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(251, 191, 36, 0.16);
+      color: #f59e0b;
+    }
+
+    .editing-pill.visible {
+      display: inline-flex;
+    }
+
+    /* BOTTOM ROW: Recent Days (~70%) + Keep Going! (~30%) */
+    .bottom-section-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 290px;
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: 14px;
+      border: 1px solid var(--border-row);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 520px;
+      font-size: 13px;
+    }
+
+    thead th {
+      text-align: left;
+      padding: 11px 12px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      background: var(--bg-table-head);
+      border-bottom: 1px solid var(--border-row);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    tbody tr {
+      border-bottom: 1px solid var(--border-row);
+      transition: background 0.18s ease, opacity 0.28s ease, transform 0.28s ease;
+    }
+
+    tbody tr:last-child {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background: var(--bg-hover);
+    }
+
+    tbody tr.removing {
+      opacity: 0;
+      transform: translateX(20px);
+    }
+
+    tbody td {
+      padding: 11px 12px;
+      font-weight: 600;
+    }
+
+    .action-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .row-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      display: grid;
+      place-items: center;
+      transition: transform 0.16s var(--ease-spring), filter 0.18s ease;
+    }
+
+    .row-btn:hover {
+      transform: scale(1.08);
+      filter: brightness(1.08);
+    }
+
+    .row-btn.edit {
+      background: var(--edit-bg);
+      color: var(--edit-text);
+    }
+
+    .row-btn.del {
+      background: var(--del-bg);
+      color: var(--del-text);
+    }
+
+    /* Keep Going! Card */
+    .trophy-card {
+      position: relative;
+      overflow: hidden;
+      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      min-height: 210px;
+    }
+
+    .trophy-wave {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      width: 100%;
+      height: 100%;
+    }
+
+    .trophy-content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .trophy-title {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-top: 12px;
+    }
+
+    .trophy-sub {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-top: 4px;
+      font-weight: 500;
+    }
+
+    /* Settings / Profile / About Cards */
+    .subpage-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 220;
+      background: rgba(4, 9, 20, 0.72);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 400px;
+      padding: 26px 24px;
+      border-radius: 24px;
+      background: var(--bg-card-solid);
+      border: 1px solid var(--border-card);
+      box-shadow: 0 30px 70px -15px rgba(0, 0, 0, 0.7);
+      animation: fadeScreen 0.25s var(--ease-out);
+    }
+
+    .modal-summary {
+      margin: 16px 0;
+      padding: 14px;
+      border-radius: 14px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-row);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 13.5px;
+    }
+
+    .modal-row {
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* Toast Stack */
+    .toast-stack {
+      position: fixed;
+      right: 18px;
+      bottom: 68px;
+      z-index: 240;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: min(340px, calc(100vw - 36px));
+      pointer-events: none;
+    }
+
+    .toast {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 15px;
+      border-radius: 14px;
+      background: var(--bg-card-solid);
+      border: 1px solid var(--border-card);
+      box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.55);
+      font-size: 13px;
+      font-weight: 600;
+      position: relative;
+      overflow: hidden;
+      animation: fadeScreen 0.26s var(--ease-spring);
+    }
+
+    .toast-undo {
+      padding: 4px 9px;
+      border-radius: 7px;
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .toast-bar {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      height: 2.5px;
+      width: 100%;
+      background: var(--accent-grad);
+      transform-origin: left;
+      animation: shrinkBar 5s linear forwards;
+    }
+
+    @keyframes shrinkBar {
+      from { transform: scaleX(1); }
+      to { transform: scaleX(0); }
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1120px) {
+      .top-section-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .hero-art-panel {
+        grid-column: span 3;
+        min-height: 110px;
+      }
+      .bottom-section-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .mid-section-grid {
+        grid-template-columns: 1fr;
+      }
+      .sidebar {
+        position: fixed;
+        left: 0;
+        top: 0;
+        transform: translateX(-100%);
+      }
+      .sidebar.mobile-open {
+        transform: translateX(0);
+      }
+      .main-area {
+        padding: 14px 16px 86px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .top-section-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-art-panel {
+        grid-column: span 1;
+      }
+      .add-row-3 {
+        grid-template-columns: 1fr 1fr;
+      }
+      .add-row-3 > div:first-child {
+        grid-column: span 2;
+      }
+      .monthly-result-body {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .ring-wrap {
+        align-self: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-layer" aria-hidden="true"></div>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+  <div id="boot" style="position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:var(--bg-app);color:var(--text-secondary);font-weight:600;">Loading…</div>
+
+  <!-- =====================================================================
+       SCREEN 1: LOGIN / AUTHENTICATION PAGE
+       ===================================================================== -->
+  <section class="screen" id="screen-login" aria-label="Login screen">
+    <div class="login-shell">
+      <header class="login-header">
+        <div class="brand">
+          <!-- Custom 3D Briefcase SVG Logo -->
+          <svg width="42" height="42" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="briefGradA" x1="6" y1="10" x2="42" y2="42" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#00f5a0"/>
+                <stop offset="50%" stop-color="#00b8d9"/>
+                <stop offset="100%" stop-color="#0066ff"/>
+              </linearGradient>
+              <linearGradient id="briefSheenA" x1="6" y1="14" x2="42" y2="28" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.45"/>
+                <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <path d="M17 14v-3a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v3" stroke="#00d9c0" stroke-width="3.2" stroke-linecap="round"/>
+            <rect x="6" y="14" width="36" height="26" rx="7" fill="url(#briefGradA)"/>
+            <rect x="6" y="14" width="36" height="13" rx="7" fill="url(#briefSheenA)"/>
+            <path d="M6 25h36" stroke="rgba(255,255,255,0.28)" stroke-width="2"/>
+            <rect x="20" y="21" width="8" height="7" rx="2.5" fill="#fef08a" stroke="rgba(0,0,0,0.12)" stroke-width="1"/>
+          </svg>
+          <div>
+            <div class="brand-title">WorkTrack</div>
+            <div class="brand-sub">Work Smarter • Earn Better</div>
+          </div>
+        </div>
+
+        <button class="theme-switch" data-theme-toggle type="button" aria-label="Toggle dark and light mode">
+          <span class="theme-bg-icon">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="#94a3b8"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </span>
+          <span class="theme-bg-icon">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2"/></svg>
+          </span>
+          <span class="theme-thumb">
+            <svg class="dark-only" width="13" height="13" viewBox="0 0 24 24" fill="#051324"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <svg class="light-only" width="13" height="13" viewBox="0 0 24 24" fill="#ffffff" stroke="#ffffff" stroke-width="2"><circle cx="12" cy="12" r="4"/></svg>
+          </span>
+        </button>
+      </header>
+
+      <div class="login-grid">
+        <!-- Left Column: Glass Login Card -->
+        <div>
+          <div class="glass login-card stagger d1" id="auth-card">
+            <!-- Mode: Login -->
+            <div class="auth-mode active" id="auth-login">
+              <h1 class="login-heading">Welcome Back! <span class="wave-emoji">👋</span></h1>
+              <p class="login-subtitle">Log in to your account</p>
+
+              <form id="login-form" novalidate>
+                <div class="input-icon-wrap">
+                  <span class="input-leading-icon">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m22 7-10 6L2 7"/></svg>
+                  </span>
+                  <input class="field-input" id="login-email" type="email" placeholder="Email address" />
+                </div>
+
+                <div class="input-icon-wrap">
+                  <span class="input-leading-icon">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                  </span>
+                  <input class="field-input" id="login-password" type="password" placeholder="Password" />
+                  <button class="input-trailing-btn" id="toggle-pw-btn" type="button" aria-label="Show password">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>
+                  </button>
+                </div>
+
+                <button class="btn-primary" id="login-submit-btn" type="submit" style="width:100%;margin-top:6px;">
+                  Log In <span>→</span>
+                </button>
+              </form>
+
+              <div class="login-or">or</div>
+
+              <div class="login-links">
+                <button class="icon-link" id="open-signup-btn" type="button">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+                  Create an account
+                </button>
+                <button class="icon-link" id="open-forgot-btn" type="button">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                  Forgot password?
+                </button>
+              </div>
+            </div>
+
+            <!-- Mode: Create Account -->
+            <div class="auth-mode" id="auth-signup">
+              <h2 class="login-heading" style="font-size:24px;">Create Account</h2>
+              <p class="login-subtitle">Start tracking your shifts &amp; earnings</p>
+              <form id="signup-form" novalidate>
+                <div class="input-icon-wrap">
+                  <span class="input-leading-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 14.5-4 16 0"/></svg></span>
+                  <input class="field-input" id="su-name" type="text" placeholder="Full Name" />
+                </div>
+                <div class="input-icon-wrap">
+                  <span class="input-leading-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m22 7-10 6L2 7"/></svg></span>
+                  <input class="field-input" id="su-email" type="email" placeholder="Email address" />
+                </div>
+                <div class="input-icon-wrap">
+                  <span class="input-leading-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+                  <input class="field-input" id="su-pw" type="password" placeholder="Password (min 6 chars)" />
+                </div>
+                <div class="strength-track"><div class="strength-fill" id="su-strength"></div></div>
+                <div class="input-icon-wrap">
+                  <span class="input-leading-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg></span>
+                  <input class="field-input" id="su-confirm" type="password" placeholder="Confirm password" />
+                </div>
+                <button class="btn-primary" type="submit" style="width:100%;">Create Account →</button>
+              </form>
+              <div style="text-align:center;margin-top:16px;">
+                <button class="icon-link" data-back-login type="button">← Back to Log In</button>
+              </div>
+            </div>
+
+            <!-- Mode: Forgot Password -->
+            <div class="auth-mode" id="auth-forgot">
+              <h2 class="login-heading" style="font-size:24px;">Reset Password</h2>
+              <p class="login-subtitle">We'll send a reset link to your email</p>
+              <form id="forgot-form" novalidate>
+                <div class="input-icon-wrap">
+                  <span class="input-leading-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m22 7-10 6L2 7"/></svg></span>
+                  <input class="field-input" id="fg-email" type="email" placeholder="Email address" />
+                </div>
+                <button class="btn-primary" type="submit" style="width:100%;">Send Reset Link</button>
+              </form>
+              <div id="fg-ok" style="display:none;margin-top:12px;padding:10px 12px;border-radius:10px;background:var(--accent-soft);color:var(--accent-text);font-size:12.5px;font-weight:600;text-align:center;">
+                ✓ Reset link sent! Check your inbox.
+              </div>
+              <div style="text-align:center;margin-top:16px;">
+                <button class="icon-link" data-back-login type="button">← Back to Log In</button>
+              </div>
+            </div>
+          </div>
+
+          <p class="login-quote">“Track your work... achieve your goals!” 🚀</p>
+        </div>
+
+        <!-- Right Column: Animated SVG Desk Scene (Dark & Light variants) -->
+        <div class="desk-scene-wrap stagger d2">
+          <!-- DARK MODE SCENE: Neon glowing clock + sleek laptop + backlit plant -->
+          <svg class="desk-scene-svg dark-only" viewBox="0 0 540 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="clockHalo" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#00d9c0" stop-opacity="0.38"/>
+                <stop offset="60%" stop-color="#0066ff" stop-opacity="0.14"/>
+                <stop offset="100%" stop-color="#060d1f" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="laptopGlow" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.5"/>
+                <stop offset="100%" stop-color="#060d1f" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <!-- Ambient clock halo -->
+            <circle cx="290" cy="145" r="140" fill="url(#clockHalo)"/>
+            <!-- Glowing neon wall clock -->
+            <circle cx="290" cy="145" r="92" fill="#09162e" stroke="#00e5ff" stroke-width="4"/>
+            <circle cx="290" cy="145" r="82" stroke="rgba(0,229,255,0.28)" stroke-width="1.5"/>
+            <!-- Tick marks -->
+            <g stroke="#7dd3fc" stroke-width="2.5" stroke-linecap="round">
+              <line x1="290" y1="68" x2="290" y2="79"/>
+              <line x1="290" y1="211" x2="290" y2="222"/>
+              <line x1="213" y1="145" x2="224" y2="145"/>
+              <line x1="356" y1="145" x2="367" y2="145"/>
+            </g>
+            <!-- Live Ticking Clock Hands (Dark) -->
+            <line id="dk-hr" x1="290" y1="145" x2="290" y2="100" stroke="#e2f1ff" stroke-width="5" stroke-linecap="round"/>
+            <line id="dk-min" x1="290" y1="145" x2="290" y2="82" stroke="#00f5a0" stroke-width="3.5" stroke-linecap="round"/>
+            <line id="dk-sec" x1="290" y1="145" x2="290" y2="75" stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round"/>
+            <circle cx="290" cy="145" r="5" fill="#00f5a0"/>
+            <!-- Desk surface -->
+            <rect x="40" y="338" width="460" height="14" rx="7" fill="#0f2344" stroke="rgba(56,189,248,0.25)"/>
+            <rect x="80" y="352" width="16" height="58" rx="4" fill="#09152b"/>
+            <rect x="444" y="352" width="16" height="58" rx="4" fill="#09152b"/>
+            <!-- Laptop screen light cone -->
+            <polygon points="180,256 340,256 410,338 110,338" fill="url(#laptopGlow)"/>
+            <!-- Laptop -->
+            <rect x="195" y="250" width="132" height="82" rx="8" fill="#0c1d38" stroke="#38bdf8" stroke-width="2"/>
+            <rect x="204" y="259" width="114" height="64" rx="4" fill="#071226"/>
+            <rect x="170" y="330" width="182" height="9" rx="4" fill="#1e3a5f"/>
+            <!-- Code bars on laptop screen -->
+            <rect x="216" y="272" width="48" height="4" rx="2" fill="#00f5a0" opacity="0.8"/>
+            <rect x="216" y="284" width="76" height="4" rx="2" fill="#38bdf8" opacity="0.65"/>
+            <rect x="216" y="296" width="60" height="4" rx="2" fill="#00d9c0" opacity="0.5"/>
+            <!-- Backlit Potted Plant -->
+            <g transform="translate(390, 232)">
+              <path d="M26 70 C10 52, 4 30, 18 16 C28 30, 32 50, 26 70Z" fill="#0ea5a4" opacity="0.85"/>
+              <path d="M32 70 C30 42, 36 16, 52 8 C54 32, 46 54, 32 70Z" fill="#00f5a0" opacity="0.65"/>
+              <path d="M34 72 C52 54, 68 42, 74 28 C72 52, 56 66, 34 72Z" fill="#14b8a6" opacity="0.75"/>
+              <polygon points="16,72 56,72 49,106 23,106" fill="#12274a" stroke="rgba(0,229,255,0.3)" stroke-width="1.5"/>
+            </g>
+          </svg>
+
+          <!-- LIGHT MODE SCENE: Crisp blue clock + DEC 17 flip calendar + steaming coffee mug + plant -->
+          <svg class="desk-scene-svg light-only" viewBox="0 0 540 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="295" cy="150" r="135" fill="rgba(56,189,248,0.16)"/>
+            <!-- Wall Clock -->
+            <circle cx="295" cy="145" r="90" fill="#ffffff" stroke="#1d63ff" stroke-width="6"/>
+            <g stroke="#93c5fd" stroke-width="3" stroke-linecap="round">
+              <line x1="295" y1="70" x2="295" y2="82"/>
+              <line x1="295" y1="208" x2="295" y2="220"/>
+              <line x1="220" y1="145" x2="232" y2="145"/>
+              <line x1="358" y1="145" x2="370" y2="145"/>
+            </g>
+            <!-- Live Ticking Clock Hands (Light) -->
+            <line id="lt-hr" x1="295" y1="145" x2="295" y2="102" stroke="#0f172a" stroke-width="5" stroke-linecap="round"/>
+            <line id="lt-min" x1="295" y1="145" x2="295" y2="84" stroke="#1d63ff" stroke-width="3.5" stroke-linecap="round"/>
+            <line id="lt-sec" x1="295" y1="145" x2="295" y2="78" stroke="#0ea5e9" stroke-width="1.8" stroke-linecap="round"/>
+            <circle cx="295" cy="145" r="5" fill="#1d63ff"/>
+            <!-- Clean white desk -->
+            <rect x="44" y="340" width="452" height="16" rx="8" fill="#ffffff" stroke="#cbdcf7" stroke-width="2"/>
+            <!-- Spiral Flip Calendar (DEC 17) -->
+            <g transform="translate(132, 232)">
+              <rect x="0" y="14" width="118" height="94" rx="14" fill="#ffffff" stroke="#cbdcf7" stroke-width="2"/>
+              <rect x="0" y="14" width="118" height="30" rx="12" fill="#1d63ff"/>
+              <rect x="0" y="32" width="118" height="12" fill="#1d63ff"/>
+              <!-- Rings -->
+              <rect x="20" y="4" width="6" height="18" rx="3" fill="#0f172a"/>
+              <rect x="42" y="4" width="6" height="18" rx="3" fill="#0f172a"/>
+              <rect x="64" y="4" width="6" height="18" rx="3" fill="#0f172a"/>
+              <rect x="86" y="4" width="6" height="18" rx="3" fill="#0f172a"/>
+              <text x="59" y="35" text-anchor="middle" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="800" letter-spacing="1">DEC</text>
+              <text x="59" y="88" text-anchor="middle" fill="#0f172a" font-family="Plus Jakarta Sans, sans-serif" font-size="40" font-weight="800">17</text>
+            </g>
+            <!-- Steaming Navy Coffee Mug -->
+            <g transform="translate(290, 276)">
+              <path class="steam-1" d="M20 -4 C16 -14, 24 -20, 20 -28" stroke="#60a5fa" stroke-width="3" stroke-linecap="round" fill="none"/>
+              <path class="steam-2" d="M34 -2 C30 -12, 38 -18, 34 -26" stroke="#93c5fd" stroke-width="3" stroke-linecap="round" fill="none"/>
+              <path class="steam-3" d="M48 -4 C44 -14, 52 -20, 48 -28" stroke="#60a5fa" stroke-width="3" stroke-linecap="round" fill="none"/>
+              <path d="M62 18 h12 a11 11 0 0 1 0 22 h-12" stroke="#1e3a8a" stroke-width="6" fill="none"/>
+              <rect x="4" y="6" width="60" height="58" rx="14" fill="#1e3a8a"/>
+              <rect x="14" y="14" width="10" height="36" rx="5" fill="#ffffff" opacity="0.16"/>
+            </g>
+            <!-- Vibrant Potted Plant -->
+            <g transform="translate(392, 232)">
+              <path d="M26 70 C8 50, 6 24, 20 12 C32 28, 34 48, 26 70Z" fill="#22c55e"/>
+              <path d="M32 70 C30 40, 38 14, 54 8 C56 34, 48 56, 32 70Z" fill="#16a34a"/>
+              <path d="M35 72 C54 54, 68 42, 74 28 C72 54, 56 66, 35 72Z" fill="#4ade80"/>
+              <polygon points="16,72 58,72 50,108 24,108" fill="#dbeafe" stroke="#93c5fd" stroke-width="2"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SCREEN 2: MAIN DASHBOARD
+       ===================================================================== -->
+  <section class="screen" id="screen-dashboard" aria-label="WorkTrack Dashboard">
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <div class="app-layout">
+      <!-- Left Sidebar Navigation -->
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+          <svg width="40" height="40" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="briefGradB" x1="6" y1="10" x2="42" y2="42" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#00f5a0"/>
+                <stop offset="50%" stop-color="#00b8d9"/>
+                <stop offset="100%" stop-color="#0066ff"/>
+              </linearGradient>
+            </defs>
+            <path d="M17 14v-3a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v3" stroke="#00d9c0" stroke-width="3.2" stroke-linecap="round"/>
+            <rect x="6" y="14" width="36" height="26" rx="7" fill="url(#briefGradB)"/>
+            <path d="M6 25h36" stroke="rgba(255,255,255,0.28)" stroke-width="2"/>
+            <rect x="20" y="21" width="8" height="7" rx="2.5" fill="#fef08a"/>
+          </svg>
+          <div class="brand-text">
+            <div class="brand-title" style="font-size:17px;">WorkTrack</div>
+          </div>
+        </div>
+
+        <nav class="sidebar-nav" aria-label="Main navigation">
+          <button class="nav-item active" data-nav="dashboard" type="button">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            <span class="nav-label">Dashboard</span>
+          </button>
+          <button class="nav-item" data-nav="add" type="button">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            <span class="nav-label">Add Work Day</span>
+          </button>
+          <button class="nav-item" data-nav="settings" type="button">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            <span class="nav-label">Settings</span>
+          </button>
+          <button class="nav-item" data-nav="profile" type="button">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 14.5-4 16 0"/></svg>
+            <span class="nav-label">Profile</span>
+          </button>
+          <button class="nav-item" data-nav="about" type="button">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+            <span class="nav-label">About</span>
+          </button>
+        </nav>
+
+        <button class="sidebar-logout" id="sidebar-logout-btn" type="button">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          <span class="logout-label">Logout</span>
+        </button>
+      </aside>
+
+      <!-- Main Area -->
+      <div class="main-area">
+        <!-- Top Header Bar -->
+        <header class="topbar">
+          <button class="hamburger-btn" id="hamburger-btn" type="button" aria-label="Toggle sidebar">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+
+          <div class="topbar-right">
+            <button class="theme-switch" data-theme-toggle type="button" aria-label="Toggle dark and light mode">
+              <span class="theme-bg-icon"><svg width="13" height="13" viewBox="0 0 24 24" fill="#94a3b8"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>
+              <span class="theme-bg-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/></svg></span>
+              <span class="theme-thumb">
+                <svg class="dark-only" width="13" height="13" viewBox="0 0 24 24" fill="#051324"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                <svg class="light-only" width="13" height="13" viewBox="0 0 24 24" fill="#ffffff" stroke="#ffffff" stroke-width="2"><circle cx="12" cy="12" r="4"/></svg>
+              </span>
+            </button>
+
+            <div class="profile-chip-wrap">
+              <button class="profile-chip" id="profile-chip-btn" type="button">
+                <!-- Clean circular avatar SVG -->
+                <svg width="28" height="28" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                  <circle cx="18" cy="18" r="18" fill="url(#avGrad)"/>
+                  <defs><linearGradient id="avGrad" x1="0" y1="0" x2="36" y2="36"><stop stop-color="#00b8d9"/><stop offset="1" stop-color="#1d63ff"/></linearGradient></defs>
+                  <circle cx="18" cy="14" r="6" fill="#fde68a"/>
+                  <path d="M7 31c2-6 20-6 22 0" fill="#e2e8f0"/>
+                </svg>
+                <span id="topbar-username"></span>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+
+              <div class="profile-dropdown" id="profile-dropdown">
+                <button class="dropdown-item" data-nav="profile" type="button">Profile</button>
+                <button class="dropdown-item" data-nav="settings" type="button">Settings</button>
+                <button class="dropdown-item" id="dd-export-csv" type="button">Export CSV</button>
+                <button class="dropdown-item danger" id="dd-logout-btn" type="button">Logout</button>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <!-- SUBPAGE: DASHBOARD -->
+        <div class="subpage active" id="subpage-dashboard">
+          <div class="page-head stagger d1">
+            <div>
+              <h1 class="page-title">Dashboard</h1>
+              <p class="page-sub">Here's your work summary</p>
+            </div>
+            <div class="month-pill">
+              <button class="month-arrow" id="prev-month-btn" type="button" aria-label="Previous month">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
+              </button>
+              <span class="month-pill-text tabular" id="month-pill-label">December 2026</span>
+              <button class="month-arrow" id="next-month-btn" type="button" aria-label="Next month">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Top Section: 3 KPI Cards + Growth Hero Illustration -->
+          <div class="top-section-grid stagger d2">
+            <!-- KPI 1: Days Worked -->
+            <div class="glass kpi-card">
+              <div class="kpi-icon-badge" style="background:rgba(59,130,246,0.16);color:#3b82f6;">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              </div>
+              <div>
+                <div class="kpi-num tabular" id="kpi-days">12</div>
+                <div class="kpi-lbl">Days Worked</div>
+                <div class="kpi-delta">↑ +2</div>
+              </div>
+            </div>
+
+            <!-- KPI 2: Total Hours -->
+            <div class="glass kpi-card">
+              <div class="kpi-icon-badge" style="background:rgba(0,217,192,0.16);color:#00d9c0;">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              </div>
+              <div>
+                <div class="kpi-num tabular" id="kpi-hours">96.00 h</div>
+                <div class="kpi-lbl">Total Hours</div>
+                <div class="kpi-delta">↑ +8.5h</div>
+              </div>
+            </div>
+
+            <!-- KPI 3: Total Salary -->
+            <div class="glass kpi-card clickable" id="kpi-salary-card" title="Click to edit rate in Settings">
+              <div class="kpi-icon-badge" style="background:rgba(245,158,11,0.16);color:#f59e0b;">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.6-.9-1.7-1.5-3-1.5-1.9 0-3.2 1-3.2 2.4 0 1.4 1.3 2 3.2 2.4 1.9.4 3.2 1 3.2 2.5 0 1.4-1.3 2.4-3.2 2.4-1.3 0-2.5-.6-3.1-1.5M12 6.5v11"/></svg>
+              </div>
+              <div>
+                <div class="kpi-num tabular" id="kpi-salary">2,496.00 EGP</div>
+                <div class="kpi-lbl">Total Salary</div>
+                <div class="kpi-delta muted tabular" id="kpi-rate-sub">26.00 EGP/h</div>
+              </div>
+            </div>
+
+            <!-- Growth Hero Illustration -->
+            <div class="hero-art-panel">
+              <!-- Dark Growth Artwork -->
+              <svg class="dark-only" width="100%" height="122" viewBox="0 0 260 120" fill="none">
+                <defs>
+                  <linearGradient id="dkBar" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#00f5a0"/><stop offset="1" stop-color="#00b8d9" stop-opacity="0.2"/></linearGradient>
+                </defs>
+                <rect x="88" y="88" width="24" height="32" rx="4" fill="url(#dkBar)"/>
+                <rect x="120" y="70" width="24" height="50" rx="4" fill="url(#dkBar)"/>
+                <rect x="152" y="52" width="24" height="68" rx="4" fill="url(#dkBar)"/>
+                <rect x="184" y="34" width="24" height="86" rx="4" fill="url(#dkBar)"/>
+                <rect x="216" y="18" width="24" height="102" rx="4" fill="url(#dkBar)"/>
+                <path d="M84 82 C132 76, 178 46, 232 14" stroke="#fde047" stroke-width="3.5" stroke-linecap="round"/>
+                <polygon points="236,11 224,11 232,21" fill="#fde047"/>
+                <!-- Stylized climber figure -->
+                <circle cx="96" cy="34" r="7" fill="#38bdf8"/>
+                <path d="M96 42 L88 64 L106 70" stroke="#38bdf8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M90 50 L74 56" stroke="#38bdf8" stroke-width="3.5" stroke-linecap="round"/>
+                <rect x="64" y="54" width="16" height="12" rx="2.5" fill="#00f5a0"/>
+                <circle class="float-bob" cx="56" cy="24" r="3" fill="#00f5a0" opacity="0.8"/>
+                <circle class="float-bob" cx="176" cy="20" r="2.5" fill="#fde047" opacity="0.85"/>
+              </svg>
+
+              <!-- Light Growth Artwork -->
+              <svg class="light-only" width="100%" height="122" viewBox="0 0 260 120" fill="none">
+                <defs>
+                  <linearGradient id="ltBar" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#3b82f6"/><stop offset="1" stop-color="#93c5fd" stop-opacity="0.35"/></linearGradient>
+                </defs>
+                <rect x="86" y="88" width="24" height="32" rx="4" fill="url(#ltBar)"/>
+                <rect x="118" y="70" width="24" height="50" rx="4" fill="url(#ltBar)"/>
+                <rect x="150" y="52" width="24" height="68" rx="4" fill="url(#ltBar)"/>
+                <rect x="182" y="34" width="24" height="86" rx="4" fill="url(#ltBar)"/>
+                <!-- Mini Trophy on top bar -->
+                <g transform="translate(182, 10)" class="float-bob">
+                  <path d="M6 4h12v7a6 6 0 0 1-12 0V4z" fill="#fbbf24"/>
+                  <rect x="10" y="17" width="4" height="5" fill="#d97706"/>
+                  <rect x="7" y="21" width="10" height="3" rx="1" fill="#b45309"/>
+                </g>
+                <!-- Cheering figure -->
+                <circle cx="96" cy="34" r="7" fill="#1d63ff"/>
+                <path d="M96 42 L96 66 L108 78" stroke="#1d63ff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M96 48 L112 36" stroke="#1d63ff" stroke-width="3.5" stroke-linecap="round"/>
+                <rect x="72" y="56" width="16" height="12" rx="2.5" fill="#00a8ff"/>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Middle Section: Monthly Result + Add a Work Day -->
+          <div class="mid-section-grid stagger d3">
+            <!-- Monthly Result Card -->
+            <div class="glass panel-card">
+              <div class="panel-header">
+                <div class="panel-title-wrap">
+                  <span class="panel-badge">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                  </span>
+                  Monthly Result
+                </div>
+                <button class="finish-link-btn" id="finish-month-btn" type="button">Finish month →</button>
+              </div>
+
+              <div class="monthly-result-body">
+                <div>
+                  <div class="result-hours-big tabular" id="res-hours-big">96.00 h</div>
+                  <div class="result-hours-hhmm tabular" id="res-hours-hhmm">(96:00 h)</div>
+
+                  <div class="result-salary-row tabular">
+                    Salary: <strong id="res-salary">2,496.00 EGP</strong>
+                  </div>
+                  <div class="result-rate-row tabular">
+                    Rate: <span id="res-rate">26.00 EGP/h</span>
+                    <button class="inline-edit-btn" id="quick-rate-edit-btn" type="button" title="Edit rate">
+                      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                    </button>
+                  </div>
+                  <div class="result-formula tabular" id="res-formula">96.00 h × (676 ÷ 26)</div>
+                </div>
+
+                <!-- Animated Circular SVG Progress Ring -->
+                <div class="ring-wrap">
+                  <svg width="122" height="122" viewBox="0 0 122 122">
+                    <defs>
+                      <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#00f5a0"/>
+                        <stop offset="100%" stop-color="#00b8d9"/>
+                      </linearGradient>
+                    </defs>
+                    <circle cx="61" cy="61" r="50" fill="none" stroke="var(--ring-track)" stroke-width="11"/>
+                    <circle
+                      id="progress-ring-circle"
+                      cx="61" cy="61" r="50"
+                      fill="none"
+                      stroke="url(#ringGrad)"
+                      stroke-width="11"
+                      stroke-linecap="round"
+                      stroke-dasharray="314.16"
+                      stroke-dashoffset="125.66"
+                      transform="rotate(-90 61 61)"
+                      style="transition: stroke-dashoffset 0.7s cubic-bezier(0.16, 1, 0.3, 1);"
+                    />
+                  </svg>
+                  <div class="ring-label">
+                    <span class="ring-pct tabular" id="ring-pct">60%</span>
+                    <span class="ring-sub">Goal</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Add a Work Day Card (Zero Overlapping Labels) -->
+            <div class="glass panel-card" id="add-card">
+              <div class="panel-header">
+                <div class="panel-title-wrap">
+                  <span class="panel-badge">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="12" y1="11" x2="12" y2="17"/><line x1="9" y1="14" x2="15" y2="14"/></svg>
+                  </span>
+                  <span id="add-card-heading">Add a Work Day</span>
+                </div>
+                <span class="editing-pill" id="editing-pill">Editing</span>
+              </div>
+
+              <form id="workday-form" novalidate>
+                <div class="add-row-3">
+                  <div>
+                    <label class="field-label" for="wd-day">Day</label>
+                    <select class="field-input tabular" id="wd-day"></select>
+                  </div>
+                  <div>
+                    <label class="field-label" for="wd-in">Clock in</label>
+                    <input class="field-input tabular" id="wd-in" type="time" value="08:00" />
+                  </div>
+                  <div>
+                    <label class="field-label" for="wd-out">Clock out</label>
+                    <input class="field-input tabular" id="wd-out" type="time" value="16:30" />
+                  </div>
+                </div>
+
+                <div>
+                  <label class="field-label" for="wd-hours">Hours (auto: 8.5, 8:30)</label>
+                  <input class="field-input tabular" id="wd-hours" type="text" placeholder="e.g. 8.5 or 8:30" />
+                </div>
+
+                <div class="form-hint" id="wd-hint">Overnight shifts (e.g. 22:00 → 06:00) calculate automatically.</div>
+
+                <div class="add-actions">
+                  <button class="btn-primary" id="wd-submit-btn" type="submit" style="flex:1;">
+                    <span>Add Day</span>
+                  </button>
+                  <button class="btn-ghost" id="wd-cancel-btn" type="button" style="display:none;">Cancel</button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <!-- Bottom Section: Recent Days Table + Keep Going! Trophy Card -->
+          <div class="bottom-section-grid stagger d4">
+            <!-- Recent Days Card -->
+            <div class="glass panel-card">
+              <div class="panel-header">
+                <div class="panel-title-wrap">
+                  <span class="panel-badge">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                  </span>
+                  Recent Days
+                  <span class="editing-pill visible" id="entries-count-pill" style="background:var(--accent-soft);color:var(--accent-text);">12</span>
+                </div>
+                <div style="display:flex;gap:8px;align-items:center;">
+                  <button class="finish-link-btn" id="toggle-all-btn" type="button">Show all (12)</button>
+                  <button class="btn-ghost" id="export-csv-btn" type="button" style="padding:6px 10px;font-size:12px;" title="Export CSV">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                  </button>
+                </div>
+              </div>
+
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Day</th>
+                      <th>Clock in</th>
+                      <th>Clock out</th>
+                      <th>Hours</th>
+                      <th>Salary</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="recent-days-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Keep Going! Motivational Trophy Card -->
+            <div class="glass trophy-card">
+              <svg class="trophy-wave dark-only" viewBox="0 0 300 240" preserveAspectRatio="none" fill="none">
+                <path d="M0 160 C80 120, 180 210, 300 130 L300 240 L0 240 Z" fill="rgba(0,245,160,0.12)"/>
+                <path d="M0 185 C100 220, 200 140, 300 175 L300 240 L0 240 Z" fill="rgba(0,184,217,0.14)"/>
+              </svg>
+              <svg class="trophy-wave light-only" viewBox="0 0 300 240" preserveAspectRatio="none" fill="none">
+                <path d="M0 160 C80 120, 180 210, 300 130 L300 240 L0 240 Z" fill="rgba(0,168,255,0.12)"/>
+                <path d="M0 185 C100 220, 200 140, 300 175 L300 240 L0 240 Z" fill="rgba(0,102,255,0.10)"/>
+              </svg>
+
+              <div class="trophy-content">
+                <svg class="float-bob" width="64" height="64" viewBox="0 0 64 64" fill="none">
+                  <defs>
+                    <linearGradient id="trophyGold" x1="16" y1="10" x2="48" y2="54" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#fde047"/>
+                      <stop offset="55%" stop-color="#f59e0b"/>
+                      <stop offset="100%" stop-color="#d97706"/>
+                    </linearGradient>
+                  </defs>
+                  <circle cx="32" cy="28" r="24" fill="rgba(251,191,36,0.16)"/>
+                  <path d="M18 14h28v13a14 14 0 0 1-28 0V14z" fill="url(#trophyGold)"/>
+                  <path d="M18 18h-6a6 6 0 0 0 6 10M46 18h6a6 6 0 0 1-6 10" stroke="#fbbf24" stroke-width="3.5" stroke-linecap="round"/>
+                  <rect x="28" y="41" width="8" height="9" fill="#d97706"/>
+                  <rect x="21" y="49" width="22" height="6" rx="2.5" fill="#b45309"/>
+                </svg>
+                <div class="trophy-title" id="trophy-title">Keep Going!</div>
+                <div class="trophy-sub" id="trophy-sub">You're doing great!</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUBPAGE: SETTINGS -->
+        <div class="subpage" id="subpage-settings">
+          <div class="page-head">
+            <div>
+              <h1 class="page-title">Settings</h1>
+              <p class="page-sub">Customize your currency, salary formula, and monthly goals</p>
+            </div>
+          </div>
+          <div class="subpage-grid">
+            <div class="glass panel-card">
+              <div class="panel-header"><div class="panel-title-wrap">Salary &amp; Currency</div></div>
+              <div style="display:flex;flex-direction:column;gap:14px;">
+                <div>
+                  <label class="field-label" for="set-currency">Currency</label>
+                  <select class="field-input" id="set-currency">
+                    <option value="EGP">EGP — Egyptian Pound</option>
+                    <option value="USD">USD — US Dollar</option>
+                    <option value="EUR">EUR — Euro</option>
+                    <option value="SAR">SAR — Saudi Riyal</option>
+                    <option value="GBP">GBP — British Pound</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="field-label" for="set-mode">Salary Formula Mode</label>
+                  <select class="field-input" id="set-mode">
+                    <option value="monthly26">Monthly rate (÷ 26) — Hours × (Rate ÷ 26)</option>
+                    <option value="hourly">Hourly rate directly — Hours × Rate</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="field-label" for="set-rate" id="set-rate-label">Monthly Rate Value (676 ÷ 26 = 26 EGP/h)</label>
+                  <input class="field-input tabular" id="set-rate" type="number" min="0" step="any" />
+                </div>
+                <div>
+                  <label class="field-label" for="set-goal">Monthly Hours Goal</label>
+                  <input class="field-input tabular" id="set-goal" type="number" min="1" max="400" step="1" />
+                </div>
+                <button class="btn-primary" id="save-settings-btn" type="button">Save Settings</button>
+              </div>
+            </div>
+
+            <div class="glass panel-card">
+              <div class="panel-header"><div class="panel-title-wrap">Data Management</div></div>
+              <div style="display:flex;flex-direction:column;gap:12px;">
+                <p style="font-size:13px;color:var(--text-secondary);line-height:1.55;">
+                  Your shifts and settings are saved to your account in the cloud, so you can open them on any device. A copy is also kept on this device.
+                </p>
+                <button class="btn-ghost" id="set-export-btn" type="button">Export Current Month CSV</button>
+                <button class="sidebar-logout" id="set-clear-btn" type="button" style="margin-top:4px;">Clear All Entries</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUBPAGE: PROFILE -->
+        <div class="subpage" id="subpage-profile">
+          <div class="page-head">
+            <div>
+              <h1 class="page-title">Profile</h1>
+              <p class="page-sub">Your all-time WorkTrack summary</p>
+            </div>
+          </div>
+          <div class="glass panel-card" style="max-width:560px;">
+            <div style="display:flex;align-items:center;gap:16px;margin-bottom:22px;">
+              <svg width="64" height="64" viewBox="0 0 36 36" fill="none">
+                <circle cx="18" cy="18" r="18" fill="url(#avGrad)"/>
+                <circle cx="18" cy="14" r="6" fill="#fde68a"/>
+                <path d="M7 31c2-6 20-6 22 0" fill="#e2e8f0"/>
+              </svg>
+              <div>
+                <div style="font-size:22px;font-weight:800;" id="prof-name"></div>
+                <div style="font-size:13.5px;color:var(--text-secondary);" id="prof-email"></div>
+              </div>
+            </div>
+            <div class="modal-summary" style="margin:0;">
+              <div class="modal-row"><span style="color:var(--text-secondary);">Months Recorded</span><strong class="tabular" id="prof-months">1</strong></div>
+              <div class="modal-row"><span style="color:var(--text-secondary);">All-Time Shifts</span><strong class="tabular" id="prof-shifts">12</strong></div>
+              <div class="modal-row"><span style="color:var(--text-secondary);">All-Time Hours</span><strong class="tabular" id="prof-hours">96.00 h</strong></div>
+              <div class="modal-row"><span style="color:var(--text-secondary);">All-Time Earnings</span><strong class="tabular" id="prof-earnings" style="color:var(--accent-text);">2,496.00 EGP</strong></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUBPAGE: ABOUT -->
+        <div class="subpage" id="subpage-about">
+          <div class="page-head">
+            <div>
+              <h1 class="page-title">About WorkTrack</h1>
+              <p class="page-sub">Work Smarter • Earn Better</p>
+            </div>
+          </div>
+          <div class="glass panel-card" style="max-width:620px;line-height:1.65;font-size:14px;color:var(--text-secondary);">
+            <p style="margin-bottom:12px;">
+              <strong style="color:var(--text-primary);">WorkTrack</strong> is a responsive shift &amp; salary tracker designed for effortless daily logging, overnight shift detection, and instant monthly earnings visibility.
+            </p>
+            <p style="margin-bottom:12px;">
+              <strong style="color:var(--text-primary);">Salary Formula:</strong> By default, WorkTrack uses <code style="color:var(--accent-text);">Hours × (Rate ÷ 26)</code>. With a monthly rate of <strong>676 EGP</strong>, your effective rate is <strong>26.00 EGP/h</strong>. You can switch to direct hourly rate anytime in <strong>Settings</strong>.
+            </p>
+            <p>
+              <strong style="color:var(--text-primary);">Smart Features:</strong> Dual Dark/Light theme, live-calculated clock-in/out inputs, 5-second Undo on delete, CSV export, and monthly rollover with confetti!
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Finish Month Confirmation Modal -->
+  <div class="modal-backdrop" id="finish-modal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h2 style="font-size:20px;font-weight:800;">Finish Month? 🎉</h2>
+      <p style="font-size:13px;color:var(--text-secondary);margin-top:6px;line-height:1.5;">
+        Close <strong id="modal-month-name" style="color:var(--text-primary);">December 2026</strong> and open the next month for fresh entries.
+      </p>
+      <div class="modal-summary">
+        <div class="modal-row"><span style="color:var(--text-secondary);">Days Worked</span><strong class="tabular" id="modal-days">12</strong></div>
+        <div class="modal-row"><span style="color:var(--text-secondary);">Total Hours</span><strong class="tabular" id="modal-hours">96.00 h</strong></div>
+        <div class="modal-row"><span style="color:var(--text-secondary);">Total Salary</span><strong class="tabular" id="modal-salary" style="color:var(--accent-text);">2,496.00 EGP</strong></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1.3fr;gap:10px;">
+        <button class="btn-ghost" id="modal-cancel-btn" type="button">Cancel</button>
+        <button class="btn-primary" id="modal-confirm-btn" type="button">Confirm &amp; Open Next</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Stack -->
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="firebase-config.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      /* =====================================================================
+         1. STATE & EXACT DEFAULT DATASET (12 Days = 96.00 h = 60% = 2,496.00 EGP)
+         ===================================================================== */
+      const STORAGE_KEY = 'worktrack_app_v1';
+      const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+      const RING_CIRC = 2 * Math.PI * 50; // 314.159
+
+      function createDefaultState() {
+        const now = new Date();
+        return {
+          theme: 'dark',
+          user: { name: '', email: '' },
+          year: now.getFullYear(),
+          month: now.getMonth(),
+          currency: 'EGP',
+          formulaMode: 'monthly26',
+          rate: 0,
+          goalHours: 160,
+          months: {}
+        };
+      }
+
+      let uid = null, docRef = null, db = null, auth = null;
+      let cloudReady = false, cloudTimer = null, pendingName = '', wasIn = false, lastRealMonth = 0;
+      const state = createDefaultState();
+
+      function localKey() { return STORAGE_KEY + '_' + (uid || 'guest'); }
+
+      function writeCloud() {
+        clearTimeout(cloudTimer);
+        cloudTimer = null;
+        if (!cloudReady || !docRef) return;
+        docRef.set(JSON.parse(JSON.stringify(state))).catch((err) => {
+          toast('Could not sync to the cloud: ' + ((err && err.message) || 'unknown error'));
+        });
+      }
+
+      function saveState() {
+        try { localStorage.setItem(localKey(), JSON.stringify(state)); } catch (err) { /* ignore */ }
+        if (!cloudReady) return;
+        clearTimeout(cloudTimer);
+        cloudTimer = setTimeout(writeCloud, 500);
+      }
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'hidden' && cloudTimer) writeCloud();
+      });
+
+      let editingId = null;
+      let showAllRows = false;
+      let lastDeleted = null;
+      let prevHours = 0;
+      let prevSalary = 0;
+
+      const $ = (id) => document.getElementById(id);
+      const monthKey = (y = state.year, m = state.month) => `${y}-${m}`;
+
+      function getMonthData(y = state.year, m = state.month) {
+        const k = monthKey(y, m);
+        if (!state.months[k]) state.months[k] = { closed: false, entries: [] };
+        return state.months[k];
+      }
+
+      function effectiveHourlyRate() {
+        const r = Math.max(0, Number(state.rate) || 0);
+        return state.formulaMode === 'hourly' ? r : r / 26;
+      }
+
+      function calcSalary(hours) {
+        return hours * effectiveHourlyRate();
+      }
+
+      function fmtMoney(val) {
+        return Number(val || 0).toLocaleString('en-US', {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2
+        });
+      }
+
+      function fmtHHMM(decHours) {
+        const mins = Math.round(Math.max(0, decHours) * 60);
+        const h = Math.floor(mins / 60);
+        const m = mins % 60;
+        return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+      }
+
+      function parseTimeToMins(t) {
+        if (!t || !t.includes(':')) return null;
+        const [h, m] = t.split(':').map(Number);
+        if (Number.isNaN(h) || Number.isNaN(m)) return null;
+        return h * 60 + m;
+      }
+
+      function diffHours(inStr, outStr) {
+        const s = parseTimeToMins(inStr);
+        const e = parseTimeToMins(outStr);
+        if (s === null || e === null) return null;
+        let d = e - s;
+        if (d <= 0) d += 1440; // Overnight shift
+        return d / 60;
+      }
+
+      function parseHoursInput(raw) {
+        const str = String(raw || '').trim();
+        if (!str) return null;
+        if (str.includes(':')) {
+          const [h, m] = str.split(':').map(Number);
+          if (Number.isNaN(h) || Number.isNaN(m) || h < 0 || m < 0 || m >= 60) return null;
+          return h + m / 60;
+        }
+        const n = Number(str);
+        if (Number.isNaN(n) || n <= 0 || n > 24) return null;
+        return n;
+      }
+
+      function tweenNum(el, from, to, fmt, ms = 420) {
+        const start = performance.now();
+        function tick(now) {
+          const t = Math.min(1, (now - start) / ms);
+          const ease = 1 - Math.pow(1 - t, 3);
+          el.textContent = fmt(from + (to - from) * ease);
+          if (t < 1) requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+      }
+
+      /* =====================================================================
+         2. THEME TOGGLE (Persisted)
+         ===================================================================== */
+      function applyTheme(theme, persist = true) {
+        state.theme = theme === 'light' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', state.theme);
+        try { localStorage.setItem('worktrack_theme', state.theme); } catch (err) { /* ignore */ }
+        if (persist) saveState();
+      }
+
+      document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const next = state.theme === 'dark' ? 'light' : 'dark';
+          applyTheme(next);
+          toast(`Switched to ${next === 'dark' ? 'Dark' : 'Light'} Mode`);
+        });
+      });
+
+      /* =====================================================================
+         3. LIVE TICKING CLOCKS (Login Scene)
+         ===================================================================== */
+      function updateClocks() {
+        const now = new Date();
+        const s = now.getSeconds();
+        const m = now.getMinutes();
+        const h = now.getHours() % 12;
+
+        const secDeg = s * 6;
+        const minDeg = m * 6 + s * 0.1;
+        const hrDeg = h * 30 + m * 0.5;
+
+        const setRot = (id, deg, cx, cy) => {
+          const el = $(id);
+          if (el) el.setAttribute('transform', `rotate(${deg} ${cx} ${cy})`);
+        };
+        setRot('dk-sec', secDeg, 290, 145);
+        setRot('dk-min', minDeg, 290, 145);
+        setRot('dk-hr', hrDeg, 290, 145);
+        setRot('lt-sec', secDeg, 295, 145);
+        setRot('lt-min', minDeg, 295, 145);
+        setRot('lt-hr', hrDeg, 295, 145);
+      }
+      setInterval(updateClocks, 1000);
+      updateClocks();
+
+      /* =====================================================================
+         4. TOAST SYSTEM
+         ===================================================================== */
+      function toast(msg, opts = {}) {
+        const stack = $('toast-stack');
+        const el = document.createElement('div');
+        el.className = 'toast';
+        const span = document.createElement('span');
+        span.textContent = msg;
+        el.appendChild(span);
+
+        if (opts.onUndo) {
+          const u = document.createElement('button');
+          u.className = 'toast-undo';
+          u.type = 'button';
+          u.textContent = 'Undo';
+          u.addEventListener('click', () => {
+            opts.onUndo();
+            el.remove();
+          });
+          el.appendChild(u);
+          const bar = document.createElement('div');
+          bar.className = 'toast-bar';
+          el.appendChild(bar);
+        }
+
+        stack.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = '0';
+          el.style.transform = 'translateY(8px)';
+          el.style.transition = 'all 0.2s ease';
+          setTimeout(() => el.remove(), 220);
+        }, opts.onUndo ? 5000 : 2800);
+      }
+
+      /* =====================================================================
+         5. SCREEN SWITCHING & AUTH FLOW
+         ===================================================================== */
+      function showScreen(name) {
+        const isDash = name === 'dashboard';
+        $('screen-dashboard').classList.toggle('active', isDash);
+        $('screen-login').classList.toggle('active', !isDash);
+        const boot = $('boot');
+        if (boot) boot.remove();
+        if (isDash) renderAll();
+      }
+
+      function setAuthMode(mode) {
+        document.querySelectorAll('.auth-mode').forEach((m) => m.classList.remove('active'));
+        $(`auth-${mode}`).classList.add('active');
+        $('fg-ok').style.display = 'none';
+      }
+
+      $('open-signup-btn').addEventListener('click', () => setAuthMode('signup'));
+      $('open-forgot-btn').addEventListener('click', () => setAuthMode('forgot'));
+      document.querySelectorAll('[data-back-login]').forEach((b) =>
+        b.addEventListener('click', () => setAuthMode('login'))
+      );
+
+      $('toggle-pw-btn').addEventListener('click', () => {
+        const inp = $('login-password');
+        inp.type = inp.type === 'password' ? 'text' : 'password';
+      });
+
+      $('su-pw').addEventListener('input', (e) => {
+        const v = e.target.value;
+        let p = 0;
+        if (v.length >= 6) p += 34;
+        if (/[A-Z0-9]/.test(v)) p += 33;
+        if (/[^A-Za-z0-9]/.test(v)) p += 33;
+        const bar = $('su-strength');
+        bar.style.width = `${p}%`;
+        bar.style.background = p <= 34 ? '#ef4444' : p <= 67 ? '#f59e0b' : '#00f5a0';
+      });
+
+      const AUTH_MSG = {
+        'auth/invalid-credential': 'Wrong email or password.',
+        'auth/wrong-password': 'Wrong email or password.',
+        'auth/user-not-found': 'Wrong email or password.',
+        'auth/invalid-email': 'This email is not valid.',
+        'auth/email-already-in-use': 'This email already has an account. Log in instead.',
+        'auth/weak-password': 'Password must be at least 6 characters.',
+        'auth/too-many-requests': 'Too many tries. Wait a few minutes and try again.',
+        'auth/network-request-failed': 'No internet connection.',
+        'auth/unauthorized-domain': 'This website address is not allowed in Firebase (Authentication > Settings > Authorized domains).'
+      };
+
+      function shakeAuth() {
+        $('auth-card').classList.remove('shake');
+        void $('auth-card').offsetWidth;
+        $('auth-card').classList.add('shake');
+      }
+
+      function authError(err) {
+        pendingName = '';
+        shakeAuth();
+        toast(AUTH_MSG[err && err.code] || (err && err.message) || 'Something went wrong');
+      }
+
+      function firebaseMissing() {
+        if (auth) return false;
+        toast('Firebase is not set up yet. Check firebase-config.js');
+        return true;
+      }
+
+      $('login-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (firebaseMissing()) return;
+        const email = $('login-email').value.trim();
+        const pw = $('login-password').value;
+        if (!email || !pw) { shakeAuth(); toast('Type your email and password'); return; }
+        const btn = $('login-submit-btn');
+        const orig = btn.innerHTML;
+        btn.disabled = true;
+        btn.innerHTML = '<span class="spinner"></span> Signing in...';
+        auth.signInWithEmailAndPassword(email, pw)
+          .catch(authError)
+          .finally(() => { btn.disabled = false; btn.innerHTML = orig; });
+      });
+
+      $('signup-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (firebaseMissing()) return;
+        const name = $('su-name').value.trim();
+        const email = $('su-email').value.trim();
+        const pw = $('su-pw').value;
+        if (!name || !email) { shakeAuth(); toast('Please type your name and email'); return; }
+        if (pw.length < 6) { shakeAuth(); toast('Password must be at least 6 characters'); return; }
+        if (pw !== $('su-confirm').value) { shakeAuth(); toast('Passwords do not match'); return; }
+        pendingName = name;
+        auth.createUserWithEmailAndPassword(email, pw)
+          .then((cred) => cred.user.updateProfile({ displayName: name }))
+          .catch(authError);
+      });
+
+      $('forgot-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (firebaseMissing()) return;
+        const email = $('fg-email').value.trim();
+        if (!email) { toast('Type your email first'); return; }
+        auth.sendPasswordResetEmail(email)
+          .then(() => { $('fg-ok').style.display = 'block'; toast('Reset link sent!'); })
+          .catch(authError);
+      });
+
+      async function enterApp(u) {
+        uid = u.uid;
+        docRef = db.collection('users').doc(uid);
+        let remote = null, cached = null, loadedOk = false;
+        try { cached = JSON.parse(localStorage.getItem(localKey())); } catch (err) { /* ignore */ }
+        try {
+          const snap = await docRef.get();
+          loadedOk = true;
+          if (snap.exists) remote = snap.data();
+        } catch (err) { /* offline or rules problem */ }
+
+        if (!loadedOk && !cached) {
+          toast('Could not load your data. Check your internet and the Firestore rules.');
+          uid = null; docRef = null;
+          auth.signOut();
+          return;
+        }
+
+        const isNew = !remote && !cached;
+        Object.assign(state, createDefaultState(), remote || cached || {});
+        state.user = {
+          name: (remote && remote.user && remote.user.name) || pendingName || u.displayName || (u.email || '').split('@')[0],
+          email: u.email || ''
+        };
+        pendingName = '';
+
+        const now = new Date();
+        state.year = now.getFullYear();
+        state.month = now.getMonth();
+        lastRealMonth = now.getFullYear() * 12 + now.getMonth();
+        let savedTheme = null;
+        try { savedTheme = localStorage.getItem('worktrack_theme'); } catch (err) { /* ignore */ }
+        applyTheme(savedTheme || state.theme, false);
+
+        cloudReady = loadedOk;
+        saveState();
+        if (!loadedOk) toast('Offline: changes are saved on this device until you reconnect and reload.');
+
+        prevHours = 0;
+        prevSalary = 0;
+        showAllRows = false;
+        $('wd-day').value = now.getDate();
+        ['login-email', 'login-password', 'su-name', 'su-email', 'su-pw', 'su-confirm', 'fg-email'].forEach((id) => { $(id).value = ''; });
+        wasIn = true;
+        setSubpage('dashboard');
+        showScreen('dashboard');
+        toast(isNew ? `Welcome, ${state.user.name}! Set your salary rate in Settings.` : `Welcome back, ${state.user.name}!`);
+      }
+
+      function leaveApp() {
+        const was = wasIn;
+        wasIn = false;
+        uid = null; docRef = null; cloudReady = false;
+        clearTimeout(cloudTimer);
+        cloudTimer = null;
+        const th = state.theme;
+        Object.assign(state, createDefaultState());
+        state.theme = th;
+        cancelEdit();
+        setAuthMode('login');
+        showScreen('login');
+        if (was) toast('Logged out safely');
+      }
+
+      /* A new calendar month starts: open it automatically (if the old month was open) */
+      setInterval(() => {
+        if (!uid) return;
+        const n = new Date();
+        const k = n.getFullYear() * 12 + n.getMonth();
+        if (k === lastRealMonth) return;
+        const wasViewing = state.year * 12 + state.month === lastRealMonth;
+        lastRealMonth = k;
+        if (wasViewing) {
+          state.year = n.getFullYear();
+          state.month = n.getMonth();
+          saveState();
+          renderAll();
+          toast(`A new month started: ${MONTHS[state.month]} ${state.year}`);
+        }
+      }, 60000);
+
+      /* =====================================================================
+         6. SIDEBAR, SUBPAGES & DROPDOWN
+         ===================================================================== */
+      function setSubpage(id) {
+        if (id === 'add') {
+          setSubpage('dashboard');
+          const card = $('add-card');
+          card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          card.classList.add('pulse-edit');
+          setTimeout(() => card.classList.remove('pulse-edit'), 1100);
+          return;
+        }
+        document.querySelectorAll('.subpage').forEach((p) => p.classList.remove('active'));
+        $(`subpage-${id}`).classList.add('active');
+        document.querySelectorAll('.sidebar .nav-item').forEach((n) =>
+          n.classList.toggle('active', n.dataset.nav === id)
+        );
+        $('sidebar').classList.remove('mobile-open');
+        $('sidebar-backdrop').classList.remove('open');
+        $('profile-dropdown').classList.remove('open');
+        if (id === 'settings') populateSettings();
+        if (id === 'profile') renderProfile();
+      }
+
+      document.querySelectorAll('[data-nav]').forEach((btn) =>
+        btn.addEventListener('click', () => setSubpage(btn.dataset.nav))
+      );
+
+      $('hamburger-btn').addEventListener('click', () => {
+        if (window.innerWidth <= 900) {
+          $('sidebar').classList.toggle('mobile-open');
+          $('sidebar-backdrop').classList.toggle('open');
+        } else {
+          $('sidebar').classList.toggle('collapsed');
+        }
+      });
+
+      $('sidebar-backdrop').addEventListener('click', () => {
+        $('sidebar').classList.remove('mobile-open');
+        $('sidebar-backdrop').classList.remove('open');
+      });
+
+      $('profile-chip-btn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        $('profile-dropdown').classList.toggle('open');
+      });
+
+      document.addEventListener('click', () => $('profile-dropdown').classList.remove('open'));
+
+      function doLogout() {
+        if (cloudTimer) writeCloud();
+        if (auth) auth.signOut();
+      }
+      $('sidebar-logout-btn').addEventListener('click', doLogout);
+      $('dd-logout-btn').addEventListener('click', doLogout);
+      $('kpi-salary-card').addEventListener('click', () => setSubpage('settings'));
+      $('quick-rate-edit-btn').addEventListener('click', () => setSubpage('settings'));
+
+      /* =====================================================================
+         7. POPULATE DAY SELECT & AUTO-HOURS
+         ===================================================================== */
+      const daySelect = $('wd-day');
+      for (let d = 1; d <= 31; d++) {
+        const opt = document.createElement('option');
+        opt.value = d;
+        opt.textContent = d;
+        daySelect.appendChild(opt);
+      }
+
+      function autoFillHours() {
+        const h = diffHours($('wd-in').value, $('wd-out').value);
+        if (h !== null) {
+          $('wd-hours').value = h.toFixed(2).replace(/\.00$/, '');
+          $('wd-hint').textContent = `Auto-calculated: ${h.toFixed(2)} h (${fmtHHMM(h)})`;
+          $('wd-hint').classList.remove('error');
+        }
+      }
+      $('wd-in').addEventListener('input', autoFillHours);
+      $('wd-out').addEventListener('input', autoFillHours);
+
+      /* =====================================================================
+         8. RENDER DASHBOARD
+         ===================================================================== */
+      function renderAll() {
+        const mData = getMonthData();
+        const entries = [...mData.entries].sort((a, b) => b.day - a.day);
+        const daysCount = entries.length;
+        const totalHours = entries.reduce((s, e) => s + e.hours, 0);
+        const hrRate = effectiveHourlyRate();
+        const totalSalary = calcSalary(totalHours);
+        const goal = Math.max(1, Number(state.goalHours) || 160);
+        const pct = Math.min(100, Math.round((totalHours / goal) * 100));
+
+        $('topbar-username').textContent = state.user.name;
+        $('month-pill-label').textContent = `${MONTHS[state.month]} ${state.year}`;
+        $('kpi-days').textContent = String(daysCount);
+        $('kpi-rate-sub').textContent = `${fmtMoney(hrRate)} ${state.currency}/h`;
+
+        if (Math.abs(totalHours - prevHours) > 0.001) {
+          tweenNum($('kpi-hours'), prevHours, totalHours, (v) => `${v.toFixed(2)} h`);
+          tweenNum($('res-hours-big'), prevHours, totalHours, (v) => `${v.toFixed(2)} h`);
+          prevHours = totalHours;
+        } else {
+          $('kpi-hours').textContent = `${totalHours.toFixed(2)} h`;
+          $('res-hours-big').textContent = `${totalHours.toFixed(2)} h`;
+        }
+
+        if (Math.abs(totalSalary - prevSalary) > 0.001) {
+          tweenNum($('kpi-salary'), prevSalary, totalSalary, (v) => `${fmtMoney(v)} ${state.currency}`);
+          tweenNum($('res-salary'), prevSalary, totalSalary, (v) => `${fmtMoney(v)} ${state.currency}`);
+          prevSalary = totalSalary;
+        } else {
+          $('kpi-salary').textContent = `${fmtMoney(totalSalary)} ${state.currency}`;
+          $('res-salary').textContent = `${fmtMoney(totalSalary)} ${state.currency}`;
+        }
+
+        $('res-hours-hhmm').textContent = `(${fmtHHMM(totalHours)} h)`;
+        $('res-rate').textContent = `${fmtMoney(hrRate)} ${state.currency}/h`;
+        $('res-formula').textContent =
+          state.formulaMode === 'hourly'
+            ? `${totalHours.toFixed(2)} h × ${state.rate} ${state.currency}/h`
+            : `${totalHours.toFixed(2)} h × (${state.rate} ÷ 26)`;
+
+        // Progress Ring
+        const offset = RING_CIRC * (1 - pct / 100);
+        $('progress-ring-circle').style.strokeDashoffset = String(offset);
+        $('ring-pct').textContent = `${pct}%`;
+
+        // Dynamic Motivation Copy
+        const tt = $('trophy-title');
+        const ts = $('trophy-sub');
+        if (pct >= 100) {
+          tt.textContent = 'Goal Crushed! 🎉';
+          ts.textContent = 'Outstanding month!';
+        } else if (pct >= 80) {
+          tt.textContent = 'Almost There!';
+          ts.textContent = 'Final push to 100%!';
+        } else if (pct >= 30) {
+          tt.textContent = 'Keep Going!';
+          ts.textContent = "You're doing great!";
+        } else {
+          tt.textContent = 'Great Start!';
+          ts.textContent = 'Log your next shift!';
+        }
+
+        // Table
+        $('entries-count-pill').textContent = String(daysCount);
+        const toggleBtn = $('toggle-all-btn');
+        if (daysCount <= 5) {
+          toggleBtn.style.display = 'none';
+        } else {
+          toggleBtn.style.display = 'inline-flex';
+          toggleBtn.textContent = showAllRows ? 'Show recent' : `Show all (${daysCount})`;
+        }
+
+        const tbody = $('recent-days-tbody');
+        tbody.innerHTML = '';
+        const visible = showAllRows ? entries : entries.slice(0, 5);
+
+        if (visible.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;padding:24px;color:var(--text-muted);">No work days logged for this month yet.</td></tr>`;
+          return;
+        }
+
+        visible.forEach((entry) => {
+          const tr = document.createElement('tr');
+          const rowSalary = calcSalary(entry.hours);
+          tr.innerHTML = `
+            <td class="tabular"><strong>${entry.day}</strong></td>
+            <td class="tabular" style="color:var(--text-secondary);">${entry.clockIn || '—'}</td>
+            <td class="tabular" style="color:var(--text-secondary);">${entry.clockOut || '—'}</td>
+            <td class="tabular">${entry.hours.toFixed(2)} h</td>
+            <td class="tabular">${fmtMoney(rowSalary)} ${state.currency}</td>
+            <td>
+              <div class="action-group">
+                <button class="row-btn edit" type="button" title="Edit day ${entry.day}">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                </button>
+                <button class="row-btn del" type="button" title="Delete day ${entry.day}">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg>
+                </button>
+              </div>
+            </td>
+          `;
+
+          tr.querySelector('.edit').addEventListener('click', () => startEdit(entry));
+          tr.querySelector('.del').addEventListener('click', () => removeEntry(entry, tr));
+          tbody.appendChild(tr);
+        });
+      }
+
+      $('toggle-all-btn').addEventListener('click', () => {
+        showAllRows = !showAllRows;
+        renderAll();
+      });
+
+      /* Month navigation */
+      function shiftMonth(delta) {
+        state.month += delta;
+        if (state.month > 11) { state.month = 0; state.year++; }
+        if (state.month < 0) { state.month = 11; state.year--; }
+        cancelEdit();
+        saveState();
+        renderAll();
+      }
+      $('prev-month-btn').addEventListener('click', () => shiftMonth(-1));
+      $('next-month-btn').addEventListener('click', () => shiftMonth(1));
+
+      /* Add / Edit / Delete Work Day */
+      function startEdit(entry) {
+        editingId = entry.id;
+        $('wd-day').value = entry.day;
+        $('wd-in').value = entry.clockIn || '';
+        $('wd-out').value = entry.clockOut || '';
+        $('wd-hours').value = entry.hours.toFixed(2).replace(/\.00$/, '');
+        $('editing-pill').classList.add('visible');
+        $('add-card-heading').textContent = `Edit Day ${entry.day}`;
+        $('wd-submit-btn').innerHTML = '<span>Save Changes</span>';
+        $('wd-cancel-btn').style.display = 'inline-flex';
+        $('add-card').classList.add('pulse-edit');
+        $('add-card').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+
+      function cancelEdit() {
+        editingId = null;
+        $('editing-pill').classList.remove('visible');
+        $('add-card-heading').textContent = 'Add a Work Day';
+        $('wd-submit-btn').innerHTML = '<span>Add Day</span>';
+        $('wd-cancel-btn').style.display = 'none';
+        $('add-card').classList.remove('pulse-edit');
+      }
+
+      $('wd-cancel-btn').addEventListener('click', cancelEdit);
+
+      $('workday-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const day = Number($('wd-day').value);
+        const clockIn = $('wd-in').value;
+        const clockOut = $('wd-out').value;
+        let hours = parseHoursInput($('wd-hours').value);
+        if (hours === null && clockIn && clockOut) hours = diffHours(clockIn, clockOut);
+
+        if (!day || hours === null) {
+          $('add-card').classList.remove('shake');
+          void $('add-card').offsetWidth;
+          $('add-card').classList.add('shake');
+          $('wd-hint').textContent = 'Enter valid hours (e.g. 8, 8.5, 8:30) or in/out times.';
+          $('wd-hint').classList.add('error');
+          return;
+        }
+        $('wd-hint').classList.remove('error');
+
+        const mData = getMonthData();
+        if (editingId) {
+          const idx = mData.entries.findIndex((x) => x.id === editingId);
+          if (idx > -1) mData.entries[idx] = { id: editingId, day, clockIn, clockOut, hours };
+          toast(`Updated Day ${day} (${hours.toFixed(2)} h)`);
+          cancelEdit();
+        } else {
+          mData.entries.push({ id: `e-${Date.now()}`, day, clockIn, clockOut, hours });
+          toast(`Added Day ${day} (${hours.toFixed(2)} h)`);
+          $('wd-day').value = Math.min(31, day + 1);
+          $('wd-hours').value = '';
+        }
+        saveState();
+        renderAll();
+      });
+
+      function removeEntry(entry, tr) {
+        tr.classList.add('removing');
+        setTimeout(() => {
+          const mData = getMonthData();
+          mData.entries = mData.entries.filter((x) => x.id !== entry.id);
+          lastDeleted = { key: monthKey(), entry };
+          if (editingId === entry.id) cancelEdit();
+          saveState();
+          renderAll();
+
+          toast(`Deleted Day ${entry.day}`, {
+            onUndo: () => {
+              if (!lastDeleted) return;
+              const target = state.months[lastDeleted.key];
+              if (target) {
+                target.entries.push(lastDeleted.entry);
+                saveState();
+                renderAll();
+                toast(`Restored Day ${lastDeleted.entry.day}`);
+              }
+              lastDeleted = null;
+            }
+          });
+        }, 260);
+      }
+
+      /* CSV Export */
+      function exportCSV() {
+        const mData = getMonthData();
+        const rows = [['Day', 'Clock In', 'Clock Out', 'Hours', `Salary (${state.currency})`]];
+        [...mData.entries].sort((a, b) => b.day - a.day).forEach((e) => {
+          rows.push([e.day, e.clockIn || '', e.clockOut || '', e.hours.toFixed(2), calcSalary(e.hours).toFixed(2)]);
+        });
+        const blob = new Blob([rows.map((r) => r.join(',')).join('\n')], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `worktrack-${state.year}-${state.month + 1}.csv`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        toast('Exported CSV file');
+      }
+      $('export-csv-btn').addEventListener('click', exportCSV);
+      $('dd-export-csv').addEventListener('click', exportCSV);
+      $('set-export-btn').addEventListener('click', exportCSV);
+
+      /* Settings & Profile Subpages */
+      function populateSettings() {
+        $('set-currency').value = state.currency;
+        $('set-mode').value = state.formulaMode;
+        $('set-rate').value = state.rate;
+        $('set-goal').value = state.goalHours;
+      }
+
+      $('save-settings-btn').addEventListener('click', () => {
+        state.currency = $('set-currency').value;
+        state.formulaMode = $('set-mode').value;
+        state.rate = Math.max(0, Number($('set-rate').value) || 0);
+        state.goalHours = Math.max(1, Number($('set-goal').value) || 160);
+        saveState();
+        renderAll();
+        toast('Settings saved!');
+      });
+
+      $('set-clear-btn').addEventListener('click', () => {
+        getMonthData().entries = [];
+        saveState();
+        renderAll();
+        toast('Cleared all entries for this month');
+      });
+
+      function renderProfile() {
+        $('prof-name').textContent = state.user.name;
+        $('prof-email').textContent = state.user.email;
+        const keys = Object.keys(state.months);
+        let shifts = 0, hrs = 0;
+        keys.forEach((k) => {
+          const arr = state.months[k].entries || [];
+          shifts += arr.length;
+          hrs += arr.reduce((s, e) => s + e.hours, 0);
+        });
+        $('prof-months').textContent = String(keys.length);
+        $('prof-shifts').textContent = String(shifts);
+        $('prof-hours').textContent = `${hrs.toFixed(2)} h`;
+        $('prof-earnings').textContent = `${fmtMoney(calcSalary(hrs))} ${state.currency}`;
+      }
+
+      /* =====================================================================
+         9. FINISH MONTH MODAL & CONFETTI BURST
+         ===================================================================== */
+      $('finish-month-btn').addEventListener('click', () => {
+        const mData = getMonthData();
+        const hrs = mData.entries.reduce((s, e) => s + e.hours, 0);
+        $('modal-month-name').textContent = `${MONTHS[state.month]} ${state.year}`;
+        $('modal-days').textContent = String(mData.entries.length);
+        $('modal-hours').textContent = `${hrs.toFixed(2)} h`;
+        $('modal-salary').textContent = `${fmtMoney(calcSalary(hrs))} ${state.currency}`;
+        $('finish-modal').classList.add('open');
+      });
+
+      $('modal-cancel-btn').addEventListener('click', () => $('finish-modal').classList.remove('open'));
+      $('finish-modal').addEventListener('click', (e) => {
+        if (e.target === $('finish-modal')) $('finish-modal').classList.remove('open');
+      });
+
+      $('modal-confirm-btn').addEventListener('click', () => {
+        getMonthData().closed = true;
+        $('finish-modal').classList.remove('open');
+        confettiBurst();
+        toast(`Closed ${MONTHS[state.month]} ${state.year} — opening next month!`);
+        setTimeout(() => shiftMonth(1), 260);
+      });
+
+      function confettiBurst() {
+        const c = $('confetti-canvas');
+        const ctx = c.getContext('2d');
+        c.width = window.innerWidth;
+        c.height = window.innerHeight;
+        const colors = ['#00f5a0', '#00d9c0', '#38bdf8', '#fde047', '#ffffff'];
+        const parts = Array.from({ length: 85 }, () => ({
+          x: c.width / 2,
+          y: c.height * 0.55,
+          vx: (Math.random() - 0.5) * 14,
+          vy: -(Math.random() * 12 + 5),
+          sz: Math.random() * 6 + 4,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          a: 1,
+          rot: Math.random() * 360
+        }));
+        let f = 0;
+        function step() {
+          ctx.clearRect(0, 0, c.width, c.height);
+          parts.forEach((p) => {
+            p.x += p.vx; p.y += p.vy; p.vy += 0.3; p.rot += 7; p.a = Math.max(0, p.a - 0.013);
+            ctx.save();
+            ctx.globalAlpha = p.a;
+            ctx.translate(p.x, p.y);
+            ctx.rotate((p.rot * Math.PI) / 180);
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-p.sz / 2, -p.sz / 2, p.sz, p.sz * 0.6);
+            ctx.restore();
+          });
+          if (++f < 100) requestAnimationFrame(step);
+          else ctx.clearRect(0, 0, c.width, c.height);
+        }
+        requestAnimationFrame(step);
+      }
+
+      /* Init */
+      try { applyTheme(localStorage.getItem('worktrack_theme') || 'dark', false); } catch (err) { applyTheme('dark', false); }
+      const cfg = window.FIREBASE_CONFIG || {};
+      if (!window.firebase || !cfg.apiKey || cfg.apiKey.indexOf('PASTE') > -1) {
+        showScreen('login');
+        toast('Firebase is not set up. Check firebase-config.js');
+      } else {
+        firebase.initializeApp(cfg);
+        auth = firebase.auth();
+        db = firebase.firestore();
+        auth.onAuthStateChanged((u) => { if (u) enterApp(u); else leaveApp(); });
+      }
+    })();
+  </script>
+</body>
+</html>

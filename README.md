@@ -11,4 +11,4 @@ Login with email and password. Each user's hours are saved in the cloud (Firebas
    paste the contents of `firestore.rules`, and click Publish
 4. Project settings -> Your apps -> Web (</>) -> register an app -> copy the config into `firebase-config.js`
 5. Authentication -> Settings -> Authorized domains -> Add `YOUR-USERNAME.github.io`
-6. Upload all files to GitHub and enable Pages (Settings -> Pages)
+6. Upload all files to GitHub and enable Pages (Settings -> P

@@ -1,0 +1,42 @@
+/* WorkTrack — Phase 8 Analytics SVG Charts */
+.wt-chart-box {
+  inline-size: 100%;
+  min-block-size: 230px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.wt-chart-svg {
+  inline-size: 100%;
+  block-size: auto;
+  overflow: visible;
+  display: block;
+}
+.wt-chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  margin-block-start: 0.75rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.wt-donut-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+}
+.wt-donut-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  min-inline-size: 150px;
+  font-size: 0.86rem;
+}
+.wt-donut-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}

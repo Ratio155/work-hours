@@ -1,94 +1,27 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-
     function isOwner(userId) {
       return request.auth != null && request.auth.uid == userId;
     }
 
-    function hasValidSyncMeta(data) {
-      return data._updatedAt is number && data._updatedAt >= 0
-        && data._version is int && data._version >= 1
-        && data._deviceId is string && data._deviceId.size() <= 128;
-    }
-
-    // Root user profile & v2->v3 migration metadata (preserves legacy backup fields)
     match /users/{userId} {
-      allow read, create, update: if isOwner(userId);
-      allow delete: if false;
+      allow read, write: if isOwner(userId);
 
-      // Record-level work entries
       match /entries/{entryId} {
-        allow read: if isOwner(userId);
-        allow create, update: if isOwner(userId)
-          && request.resource.data.id == entryId
-          && request.resource.data.monthKey is string
-          && request.resource.data.monthKey.matches('^\\d{4}-\\d{2}$')
-          && request.resource.data.day is number
-          && request.resource.data.day >= 1 && request.resource.data.day <= 31
-          && request.resource.data.clockIn is string
-          && request.resource.data.clockOut is string
-          && request.resource.data.hours is number
-          && request.resource.data.hours >= 0 && request.resource.data.hours <= 24
-          && request.resource.data._deleted is bool
-          && hasValidSyncMeta(request.resource.data);
-        allow delete: if false; // soft-delete via _deleted: true tombstone
+        allow read, write: if isOwner(userId);
       }
-
-      // Record-level salary advances
-      match /advances/{advId} {
-        allow read: if isOwner(userId);
-        allow create, update: if isOwner(userId)
-          && request.resource.data.id == advId
-          && request.resource.data.monthKey is string
-          && request.resource.data.monthKey.matches('^\\d{4}-\\d{2}$')
-          && request.resource.data.day is number
-          && request.resource.data.day >= 1 && request.resource.data.day <= 31
-          && request.resource.data.amount is number
-          && request.resource.data.amount >= 0
-          && request.resource.data.note is string
-          && request.resource.data.note.size() <= 60
-          && request.resource.data._deleted is bool
-          && hasValidSyncMeta(request.resource.data);
-        allow delete: if false; // soft-delete via _deleted: true tombstone
+      match /advances/{advanceId} {
+        allow read, write: if isOwner(userId);
       }
-
-      // Month lock/close records
       match /months/{monthKey} {
-        allow read: if isOwner(userId);
-        allow create, update: if isOwner(userId)
-          && request.resource.data.monthKey == monthKey
-          && monthKey.matches('^\\d{4}-\\d{2}$')
-          && request.resource.data.closed is bool
-          && (!('closedAt' in request.resource.data) || request.resource.data.closedAt == null || request.resource.data.closedAt is number)
-          && hasValidSyncMeta(request.resource.data);
-        allow delete: if false;
+        allow read, write: if isOwner(userId);
       }
-
-      // Settings documents: 'salary' and 'preferences'
-      match /settings/{settingId} {
-        allow read: if isOwner(userId);
-        allow create, update: if isOwner(userId)
-          && (
-            (settingId == 'salary'
-              && request.resource.data.currency is string
-              && request.resource.data.formulaMode in ['monthly', 'hourly', 'monthly26']
-              && request.resource.data.rate is number && request.resource.data.rate >= 0
-              && request.resource.data.goalHours is number && request.resource.data.goalHours >= 1
-              && request.resource.data.standardHours is number && request.resource.data.standardHours >= 1 && request.resource.data.standardHours <= 400
-              && request.resource.data.overtimeMultiplier is number && request.resource.data.overtimeMultiplier >= 1 && request.resource.data.overtimeMultiplier <= 5
-              && hasValidSyncMeta(request.resource.data))
-            ||
-            (settingId == 'preferences'
-              && request.resource.data.theme in ['dark', 'light']
-              && request.resource.data.lang in ['en', 'ar']
-              && hasValidSyncMeta(request.resource.data))
-          );
-        allow delete: if false;
+      match /settings/{settingKey} {
+        allow read, write: if isOwner(userId);
       }
     }
 
-    // Deny all other paths by default
     match /{document=**} {
       allow read, write: if false;
     }
